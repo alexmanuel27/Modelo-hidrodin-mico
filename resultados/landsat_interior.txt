@@ -1,0 +1,27 @@
+V3-3f, interior de la cuenca: 234 escenas con la bahia completa valida (misma busqueda y mascara que X3)
+--- interior a > 100 m de la costa (sensibilidad); escenas con >= 30 pixeles: 230
+  escenas validas 230; control mar-mar: |T_A - T_B| P95 = 1.97 C (suelo de ruido)
+    fria (nov-mar): n = 98, T_bahia - T_mar mediana +0.55 C (IC95 +0.25 a +0.85); control mediano +0.05
+    calida (jun-sep): n = 74, T_bahia - T_mar mediana +2.31 C (IC95 +2.06 a +2.71); control mediano +0.14
+  veredicto X3 (observacion): CONTRADICE: la bahia es MAS CALIDA que el mar en la estacion fria
+  modelo con calor (2016): fria -2.54, calida +0.00 C -> NO compatible en fria y calida
+  interior - bahia completa (fria, pareado, n 98): mediana -0.26 C (IC95 -0.30 a -0.24)
+  interior - bahia completa (calida, pareado, n 74): mediana -0.40 C (IC95 -0.45 a -0.38)
+--- interior a > 200 m de la costa (PRINCIPAL); escenas con >= 30 pixeles: 220
+  escenas validas 220; control mar-mar: |T_A - T_B| P95 = 2.02 C (suelo de ruido)
+    fria (nov-mar): n = 95, T_bahia - T_mar mediana +0.45 C (IC95 +0.20 a +0.81); control mediano +0.04
+    calida (jun-sep): n = 73, T_bahia - T_mar mediana +2.10 C (IC95 +1.94 a +2.37); control mediano +0.17
+  veredicto X3 (observacion): CONTRADICE: la bahia es MAS CALIDA que el mar en la estacion fria
+  modelo con calor (2016): fria -2.54, calida +0.00 C -> NO compatible en fria y calida
+  interior - bahia completa (fria, pareado, n 95): mediana -0.36 C (IC95 -0.42 a -0.28)
+  interior - bahia completa (calida, pareado, n 73): mediana -0.57 C (IC95 -0.66 a -0.47)
+--- interior a > 300 m de la costa (sensibilidad); escenas con >= 30 pixeles: 205
+  escenas validas 205; control mar-mar: |T_A - T_B| P95 = 2.35 C (suelo de ruido)
+    fria (nov-mar): n = 88, T_bahia - T_mar mediana +0.61 C (IC95 +0.15 a +0.75); control mediano +0.06
+    calida (jun-sep): n = 69, T_bahia - T_mar mediana +2.05 C (IC95 +1.86 a +2.36); control mediano +0.11
+  veredicto X3 (observacion): CONTRADICE: la bahia es MAS CALIDA que el mar en la estacion fria
+  modelo con calor (2016): fria -2.54, calida +0.00 C -> NO compatible en fria
+  interior - bahia completa (fria, pareado, n 88): mediana -0.41 C (IC95 -0.46 a -0.28)
+  interior - bahia completa (calida, pareado, n 69): mediana -0.59 C (IC95 -0.74 a -0.49)
+LECTURA V3-3f (interior > 200 m): MANTIENE la contradiccion (no es contaminacion de costa)
+  sensibilidad al margen: la misma lectura con 100 y 300 m
