@@ -275,8 +275,11 @@ def main():
     s = RUN / "sflux"; s.mkdir(exist_ok=True)
     for q in s.glob("*.nc"): q.unlink()
     y0, m0, _ = INICIO; nmes = int(np.ceil(RNDAY / 28)) + 1
+    fin = __import__("datetime").date(y0, m0, 1) + __import__("datetime").timedelta(days=int(np.ceil(RNDAY)))
+    kmin = (fin.year - y0) * 12 + fin.month - m0 + 1   # meses hasta el dia final; los de mas solo se enlazan si existen
     for k in range(nmes):
         yy, mm = y0 + (m0 - 1 + k) // 12, (m0 - 1 + k) % 12 + 1
+        if k >= kmin and not (SFLUX_AIR / f"sflux_air_{yy}{mm:02d}.nc").exists(): break
         for tipo in ("air", "rad", "prc"):
             fuente = (SFLUX_AIR if tipo == "air" else SFLUX) / f"sflux_{tipo}_{yy}{mm:02d}.nc"
             assert fuente.exists(), f"falta {fuente}: ejecuta antes scripts/era5_a_sflux.py"
