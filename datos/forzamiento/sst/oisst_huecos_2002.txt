@@ -1,0 +1,3 @@
+Huecos de un dia de oisst_habana_2002.csv rellenados por interpolacion lineal (celdas = 0)
+fecha, dia anterior, dia posterior, valor interpolado
+

@@ -1,0 +1,54 @@
+Referencia: mediana de S11 de los 704 = 35.370; S11 observado dic 2002 = 31.25 (hueco +4.120), oct 2002 = 32.85 (hueco +2.520)
+--- 2002-10 (ventana principal dias 31-42, sensibilidad 28-45 desde el 1-sep-2002; informativo, misma regla)
+  m0000 tabla 4.8 (tres rios) [principal]: S11 34.75 (cr 34.78, ba 34.71; dentro de obs +-1 sd: cr False, ba False); cierre +0.248 -> no explica; (b) dS fondo-sup nodo +0.76 (cr +0.76, ba +0.77), 300 m +0.72 -> CONTRADICE [rango obs 2.7-3.5; contradice < 1.35]
+  m0000 tabla 4.8 (tres rios) [sensibilidad]: S11 34.76 (cr 34.77, ba 34.75; dentro de obs +-1 sd: cr False, ba False); cierre +0.242 -> no explica; (b) dS fondo-sup nodo +0.75 (cr +0.78, ba +0.72), 300 m +0.69 -> CONTRADICE [rango obs 2.7-3.5; contradice < 1.35]
+  m0001 + S4-S6 en Atares [principal]: S11 34.51 (cr 34.55, ba 34.46; dentro de obs +-1 sd: cr False, ba False); cierre +0.343 -> parcial; (b) dS fondo-sup nodo +1.02 (cr +1.01, ba +1.02), 300 m +0.94 -> CONTRADICE [rango obs 2.7-3.5; contradice < 1.35]
+  m0001 + S4-S6 en Atares [sensibilidad]: S11 34.49 (cr 34.51, ba 34.48; dentro de obs +-1 sd: cr False, ba False); cierre +0.347 -> parcial; (b) dS fondo-sup nodo +1.03 (cr +1.07, ba +1.00), 300 m +0.93 -> CONTRADICE [rango obs 2.7-3.5; contradice < 1.35]
+  m0002 + S4-S6 + escorrentia ERA5 [principal]: S11 34.30 (cr 34.30, ba 34.31; dentro de obs +-1 sd: cr False, ba False); cierre +0.423 -> parcial; (b) dS fondo-sup nodo +1.20 (cr +1.25, ba +1.16), 300 m +1.11 -> CONTRADICE [rango obs 2.7-3.5; contradice < 1.35]
+  m0002 + S4-S6 + escorrentia ERA5 [sensibilidad]: S11 34.26 (cr 34.32, ba 34.21; dentro de obs +-1 sd: cr False, ba False); cierre +0.438 -> parcial; (b) dS fondo-sup nodo +1.23 (cr +1.24, ba +1.22), 300 m +1.13 -> CONTRADICE [rango obs 2.7-3.5; contradice < 1.35]
+  CONCLUSION 2002-10: PARCIAL (principal: parcial; sensibilidad: parcial)
+  incrementos de S11 (ventana principal; informativo): drenajes +0.095 de cierre, escorrentia +0.080
+--- 2002-12 (ventana principal dias 100-111, sensibilidad 92-122 desde el 1-sep-2002; DECIDE)
+  m0000 tabla 4.8 (tres rios) [principal]: S11 35.01 (cr 35.00, ba 35.02; dentro de obs +-1 sd: cr False, ba False); cierre +0.088 -> no explica; (b) dS fondo-sup nodo +0.38 (cr +0.43, ba +0.33), 300 m +0.34 -> CONTRADICE [rango obs 3.7-5.5; contradice < 1.85]
+  m0000 tabla 4.8 (tres rios) [sensibilidad]: S11 34.78 (cr 34.81, ba 34.75; dentro de obs +-1 sd: cr False, ba False); cierre +0.143 -> no explica; (b) dS fondo-sup nodo +0.44 (cr +0.44, ba +0.44), 300 m +0.40 -> CONTRADICE [rango obs 3.7-5.5; contradice < 1.85]
+    perfiles frente a la tabla 4.11 (nov 2001, +-1), ventana principal:
+      Canal de Entrada  creciente S sup 35.71 (obs 35.46) ok; dS fondo-sup +0.11 (obs +0.79) ok
+      Canal de Entrada  bajamar   S sup 35.70 (obs 34.53) fuera; dS fondo-sup +0.08 (obs +1.76) fuera
+      Centro de la Bahia creciente S sup 35.14 (obs 35.02) ok; dS fondo-sup +0.45 (obs +0.90) ok
+      Centro de la Bahia bajamar   S sup 35.24 (obs 34.87) ok; dS fondo-sup +0.27 (obs +1.45) fuera
+      Guasabacoa        creciente S sup 34.44 (obs 36.03) fuera; dS fondo-sup +0.63 (obs +0.30) ok
+      Guasabacoa        bajamar   S sup 34.36 (obs 35.57) fuera; dS fondo-sup +0.62 (obs +0.30) ok
+      Atares            creciente S sup 35.12 (obs 27.11) fuera; dS fondo-sup +0.22 (obs +9.08) fuera
+      Atares            bajamar   S sup 35.10 (obs 21.37) fuera; dS fondo-sup +0.19 (obs +13.79) fuera
+      compatibles: S sup 3/8, dS 4/8
+  m0001 + S4-S6 en Atares [principal]: S11 34.63 (cr 34.64, ba 34.61; dentro de obs +-1 sd: cr False, ba False); cierre +0.180 -> no explica; (b) dS fondo-sup nodo +0.73 (cr +0.75, ba +0.70), 300 m +0.64 -> CONTRADICE [rango obs 3.7-5.5; contradice < 1.85]
+  m0001 + S4-S6 en Atares [sensibilidad]: S11 34.35 (cr 34.42, ba 34.29; dentro de obs +-1 sd: cr False, ba False); cierre +0.247 -> no explica; (b) dS fondo-sup nodo +0.76 (cr +0.74, ba +0.78), 300 m +0.68 -> CONTRADICE [rango obs 3.7-5.5; contradice < 1.85]
+    perfiles frente a la tabla 4.11 (nov 2001, +-1), ventana principal:
+      Canal de Entrada  creciente S sup 35.51 (obs 35.46) ok; dS fondo-sup +0.24 (obs +0.79) ok
+      Canal de Entrada  bajamar   S sup 35.46 (obs 34.53) ok; dS fondo-sup +0.26 (obs +1.76) fuera
+      Centro de la Bahia creciente S sup 34.94 (obs 35.02) ok; dS fondo-sup +0.64 (obs +0.90) ok
+      Centro de la Bahia bajamar   S sup 35.00 (obs 34.87) ok; dS fondo-sup +0.50 (obs +1.45) ok
+      Guasabacoa        creciente S sup 34.20 (obs 36.03) fuera; dS fondo-sup +0.83 (obs +0.30) ok
+      Guasabacoa        bajamar   S sup 34.15 (obs 35.57) fuera; dS fondo-sup +0.77 (obs +0.30) ok
+      Atares            creciente S sup 34.13 (obs 27.11) fuera; dS fondo-sup +1.17 (obs +9.08) fuera
+      Atares            bajamar   S sup 33.91 (obs 21.37) fuera; dS fondo-sup +1.33 (obs +13.79) fuera
+      compatibles: S sup 4/8, dS 5/8
+  m0002 + S4-S6 + escorrentia ERA5 [principal]: S11 34.23 (cr 34.31, ba 34.14; dentro de obs +-1 sd: cr False, ba False); cierre +0.277 -> parcial; (b) dS fondo-sup nodo +0.99 (cr +1.00, ba +0.99), 300 m +0.89 -> CONTRADICE [rango obs 3.7-5.5; contradice < 1.85]
+  m0002 + S4-S6 + escorrentia ERA5 [sensibilidad]: S11 34.03 (cr 34.07, ba 34.00; dentro de obs +-1 sd: cr False, ba False); cierre +0.324 -> parcial; (b) dS fondo-sup nodo +1.05 (cr +1.07, ba +1.03), 300 m +0.93 -> CONTRADICE [rango obs 3.7-5.5; contradice < 1.85]
+    perfiles frente a la tabla 4.11 (nov 2001, +-1), ventana principal:
+      Canal de Entrada  creciente S sup 35.38 (obs 35.46) ok; dS fondo-sup +0.42 (obs +0.79) ok
+      Canal de Entrada  bajamar   S sup 35.34 (obs 34.53) ok; dS fondo-sup +0.33 (obs +1.76) fuera
+      Centro de la Bahia creciente S sup 34.73 (obs 35.02) ok; dS fondo-sup +0.83 (obs +0.90) ok
+      Centro de la Bahia bajamar   S sup 34.76 (obs 34.87) ok; dS fondo-sup +0.63 (obs +1.45) ok
+      Guasabacoa        creciente S sup 33.59 (obs 36.03) fuera; dS fondo-sup +1.18 (obs +0.30) ok
+      Guasabacoa        bajamar   S sup 33.13 (obs 35.57) fuera; dS fondo-sup +1.42 (obs +0.30) fuera
+      Atares            creciente S sup 33.80 (obs 27.11) fuera; dS fondo-sup +1.41 (obs +9.08) fuera
+      Atares            bajamar   S sup 33.54 (obs 21.37) fuera; dS fondo-sup +1.57 (obs +13.79) fuera
+      compatibles: S sup 4/8, dS 4/8
+  CONCLUSION 2002-12: PARCIAL (principal: parcial; sensibilidad: parcial)
+  incrementos de S11 (ventana principal; informativo): drenajes +0.092 de cierre, escorrentia +0.096
+LECTURA: PARCIAL: 2002 cierra una parte del hueco (o lo cierra sin que (b) deje de contradecir); la estratificacion observada sigue sin reproducirse del todo.
+Edad media de la bahia en los ultimos 30 d (2-31 dic 2002; informativo, sin veredicto): R = (edad - 6,025 d de salinidad/m0001) / 5,308 d:
+  m0000 tabla 4.8 (tres rios): 11.277 d (deriva +0.482 d/d), R = +0.989 (CAMBIA)
+  m0001 + S4-S6 en Atares: 9.055 d (deriva +0.433 d/d), R = +0.571 (CAMBIA)
+  m0002 + S4-S6 + escorrentia ERA5: 7.664 d (deriva +0.156 d/d), R = +0.309 (CAMBIA)
