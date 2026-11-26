@@ -275,6 +275,13 @@ if __name__ == "__main__":
         filas = [dict(BASE, miembro=str(k), extra={**d2, **e}) for k, (_, e) in enumerate(casos)]
         for k, (nom, _) in enumerate(casos): print(f"m{k:04d}: {nom}")
         generar(3, filas=filas)
+    elif accion == "inversa2002":   # 26-nov (docs/protocolo_inversa2002.md): m0002 de dos2002 (rios + drenes S4-S6 + escorrentia ERA5) con QFAC 2, 4, 8 sobre rios y drenes (la escorrentia no se escala). CONJ_DIR=runs/inversa2002 y las mismas CONJ_* que dos2002
+        d2 = {"MAREA": "eot20", "CALOR": "1", "SST": "oisst", "ANIO": "2002", "MES0": "9", "SST_CSV": "datos/forzamiento/sst/oisst_habana_2002.csv", "VEL3D": "1", "LEVSRC": "sup", "DRENAJES": "1", "LLUVIA": "1"}
+        filas = [dict(BASE, miembro=str(k), extra={**d2, "QFAC": q}) for k, q in enumerate(("2", "4", "8"))]
+        for k, q in enumerate(("2", "4", "8")): print(f"m{k:04d}: dos2002/m0002 con caudal de rios y drenes x{q}")
+        generar(3, filas=filas)
+    elif accion == "paso2_2016":   # 26-nov (docs/protocolo_inversa2002.md, paso 2; solo si la lectura de diciembre es APORTES o APORTES Y MEZCLA): miembro central 2016 sin calor, como los 704, con QFAC del entorno (CONJ_QFAC). CONJ_DIR=runs/paso2_2016 CONJ_DIAS=120 CONJ_SEG=20 CONJ_ESCRIBAS=6 CONJ_HORAS=12 CONJ_MARGEN=3 CONJ_QFAC=<Q(S11)/2,141> python scripts/conjunto.py paso2_2016
+        q = os.environ["CONJ_QFAC"]; print(f"m0000: miembro central 2016, caudal x{q}, sin calor"); generar(1, filas=[dict(BASE, miembro="0", extra={"MAREA": "eot20", "QFAC": q})])
     elif accion == "deltast":   # 19-nov (protocolo_analisis_x.md, 1): repite m0001 de robustez_largo (calor, borde a 28 C, viento real) con T y flujos guardados para el diagrama dS-dT. 133 h-nucleo medidas. CONJ_DIR=runs/borde28 CONJ_DIAS=365 CONJ_SEG=10 CONJ_HORAS=12 CONJ_MARGEN=3 CONJ_ESCRIBAS=4 python scripts/conjunto.py deltast
         filas = [dict(BASE, miembro="0", extra={"MAREA": "eot20", "CALOR": "1", "TERMICO": "1"})]
         print("m0000: calor, borde a 28 C, 365 d, con T y flujos guardados"); generar(1, filas=filas)
