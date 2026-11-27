@@ -1,0 +1,43 @@
+panel,serie,variante,valor,lo,hi,observado,fuente
+a_S11,704 miembros,mediana (P5-P95),35.370,34.942,35.679,31.25,resultados/jica_sal_superficie_704.csv
+a_S11,"2016 forcing, 120 d",Rivers at bottom (control),35.215,,,31.25,"runs (salinidad_faseII: s11_dir, analiza_miembro)"
+b_dS_nodo,"2016 forcing, 120 d",Rivers at bottom (control),0.493,,,3.7-5.5,"runs (salinidad_faseII: s11_dir, analiza_miembro)"
+c_corriente_superficie,"2016 forcing, 120 d",Rivers at bottom (control),9.58,,,15.9,"runs (V_n estacion 1, cm/s)"
+c_corriente_5 m,"2016 forcing, 120 d",Rivers at bottom (control),3.80,,,16.3,"runs (V_n estacion 1, cm/s)"
+c_corriente_10 m,"2016 forcing, 120 d",Rivers at bottom (control),7.04,,,17.1,"runs (V_n estacion 1, cm/s)"
+a_S11,"2016 forcing, 120 d",Rivers in top layer,35.092,,,31.25,"runs (salinidad_faseII: s11_dir, analiza_miembro)"
+b_dS_nodo,"2016 forcing, 120 d",Rivers in top layer,0.640,,,3.7-5.5,"runs (salinidad_faseII: s11_dir, analiza_miembro)"
+c_corriente_superficie,"2016 forcing, 120 d",Rivers in top layer,9.79,,,15.9,"runs (V_n estacion 1, cm/s)"
+c_corriente_5 m,"2016 forcing, 120 d",Rivers in top layer,3.65,,,16.3,"runs (V_n estacion 1, cm/s)"
+c_corriente_10 m,"2016 forcing, 120 d",Rivers in top layer,7.35,,,17.1,"runs (V_n estacion 1, cm/s)"
+a_S11,"2016 forcing, 120 d",Rivers in whole column,34.487,,,31.25,"runs (salinidad_faseII: s11_dir, analiza_miembro)"
+b_dS_nodo,"2016 forcing, 120 d",Rivers in whole column,1.144,,,3.7-5.5,"runs (salinidad_faseII: s11_dir, analiza_miembro)"
+c_corriente_superficie,"2016 forcing, 120 d",Rivers in whole column,11.02,,,15.9,"runs (V_n estacion 1, cm/s)"
+c_corriente_5 m,"2016 forcing, 120 d",Rivers in whole column,3.68,,,16.3,"runs (V_n estacion 1, cm/s)"
+c_corriente_10 m,"2016 forcing, 120 d",Rivers in whole column,8.40,,,17.1,"runs (V_n estacion 1, cm/s)"
+a_S11,"2016 forcing, 120 d","Top layer, discharge x1.7",34.497,,,31.25,"runs (salinidad_faseII: s11_dir, analiza_miembro)"
+b_dS_nodo,"2016 forcing, 120 d","Top layer, discharge x1.7",1.142,,,3.7-5.5,"runs (salinidad_faseII: s11_dir, analiza_miembro)"
+c_corriente_superficie,"2016 forcing, 120 d","Top layer, discharge x1.7",11.16,,,15.9,"runs (V_n estacion 1, cm/s)"
+c_corriente_5 m,"2016 forcing, 120 d","Top layer, discharge x1.7",3.61,,,16.3,"runs (V_n estacion 1, cm/s)"
+c_corriente_10 m,"2016 forcing, 120 d","Top layer, discharge x1.7",8.32,,,17.1,"runs (V_n estacion 1, cm/s)"
+a_S11,"2002 forcing, 122 d",Table 4.8 rivers,35.008,,,31.25,runs (dos2002.evalua)
+b_dS_nodo,"2002 forcing, 122 d",Table 4.8 rivers,0.379,,,3.7-5.5,runs (dos2002.evalua)
+c_corriente_superficie,"2002 forcing, 122 d",Table 4.8 rivers,6.32,,,15.9,"runs (V_n estacion 1, cm/s)"
+c_corriente_5 m,"2002 forcing, 122 d",Table 4.8 rivers,2.93,,,16.3,"runs (V_n estacion 1, cm/s)"
+c_corriente_10 m,"2002 forcing, 122 d",Table 4.8 rivers,4.71,,,17.1,"runs (V_n estacion 1, cm/s)"
+a_S11,"2002 forcing, 122 d",+ drains S4-S6,34.627,,,31.25,runs (dos2002.evalua)
+b_dS_nodo,"2002 forcing, 122 d",+ drains S4-S6,0.726,,,3.7-5.5,runs (dos2002.evalua)
+c_corriente_superficie,"2002 forcing, 122 d",+ drains S4-S6,6.78,,,15.9,"runs (V_n estacion 1, cm/s)"
+c_corriente_5 m,"2002 forcing, 122 d",+ drains S4-S6,2.96,,,16.3,"runs (V_n estacion 1, cm/s)"
+c_corriente_10 m,"2002 forcing, 122 d",+ drains S4-S6,4.67,,,17.1,"runs (V_n estacion 1, cm/s)"
+a_S11,"2002 forcing, 122 d",+ drains + ERA5 runoff,34.229,,,31.25,runs (dos2002.evalua)
+b_dS_nodo,"2002 forcing, 122 d",+ drains + ERA5 runoff,0.992,,,3.7-5.5,runs (dos2002.evalua)
+c_corriente_superficie,"2002 forcing, 122 d",+ drains + ERA5 runoff,7.43,,,15.9,"runs (V_n estacion 1, cm/s)"
+c_corriente_5 m,"2002 forcing, 122 d",+ drains + ERA5 runoff,2.96,,,16.3,"runs (V_n estacion 1, cm/s)"
+c_corriente_10 m,"2002 forcing, 122 d",+ drains + ERA5 runoff,4.91,,,17.1,"runs (V_n estacion 1, cm/s)"
+d_landsat,bahia completa,nov-mar,0.83,0.53,1.13,,resultados/landsat_termico.txt (n=99)
+d_landsat,bahia completa,jun-sep,2.69,2.31,3.09,,resultados/landsat_termico.txt (n=77)
+d_landsat,interior > 200 m,nov-mar,0.45,0.2,0.81,,resultados/landsat_interior.txt (n=95)
+d_landsat,interior > 200 m,jun-sep,2.1,1.94,2.37,,resultados/landsat_interior.txt (n=73)
+d_landsat,modelo con calor 2016,nov-mar,-2.54,,,,resultados/landsat_termico.txt
+d_landsat,modelo con calor 2016,jun-sep,0.0,,,,resultados/landsat_termico.txt
