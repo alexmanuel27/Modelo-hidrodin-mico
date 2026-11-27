@@ -13,14 +13,21 @@ Esto **conserva** la tesis actual de V3 («la estructura del modelo pesa tanto c
 | Eslabón | Afirmación | Estado | Evidencia |
 |---|---|---|---|
 | 1 | La marea sola renueva mal; el intercambio por densidad (dos capas) renueva la bahía | **firme** | 6.1–6.4 de V3; sentido del intercambio coincide con JICA (a) |
-| 2 | El caudal de agua dulce es el control dominante de la edad dentro del conjunto | **firme** | Sobol S_T 0,67 (0,49–0,89); R = −0,23 con ×1,7 |
+| 2 | El caudal de agua dulce es el control dominante de la edad dentro del conjunto | **firme** | Sobol S_T 0,67 (0,49–0,89); ver aclaración de R abajo (§2b) |
 | 3 | Un proceso fuera del conjunto (calor) mueve la edad tanto como los nueve parámetros | **firme como resultado del modelo; realismo abierto** | 64/64, mediana +5,4 d; Landsat contradice el estado invernal (V3-3f, 9c057e4) |
-| 4 | Con los aportes inventariados el modelo queda demasiado salado, poco estratificado y con corrientes débiles frente a JICA 2002 | **firme** | fase II (704 miembros, 4 variantes) y 2002 (98f2205): S11 34,2–35,2 frente a 31,25; ΔS 0,4–1,1 frente a 3,7–5,5; corriente 4–11 frente a 16–17 cm/s |
+| 4 | Con los aportes inventariados el modelo queda demasiado salado, poco estratificado y con corrientes débiles frente a JICA 2002 | **firme** | fase II (704 miembros, 4 variantes) y 2002 (98f2205): S11 34,2–35,2 frente a 31,25; ΔS 0,4–1,1 frente a 3,7–5,5; corriente en la estación 1: superficie 6,3–11,0, 5 m 2,9–3,8, 10 m 4,7–8,4 frente a 15,9 / 16,3 / 17,1 cm/s |
 | 5 | Forzamiento de 2002, drenes y lluvia cierran como mucho el 28–32 % del hueco | **firme** | `resultados/dos2002.txt`, PARCIAL |
 | 6 | La causa es flotabilidad que falta (aportes) y/o mezcla de más del modelo | **pendiente** | prueba inversa (87185cd), lectura APORTES / APORTES Y MEZCLA / MEZCLA / NO ALCANZA |
 | 7 | La edad con la flotabilidad observada es menor/mayor/igual que 7,8 d | **pendiente** | paso 2, solo si 6 = aportes; se compara con 5,43–10,74 d |
 
 Los eslabones 1–5 se pueden escribir ya. El 6 y el 7 cambian la última sección y el resumen; el resto no.
+
+## 2b. Aclaraciones de cifras (27-nov, a petición del chat del artículo)
+
+- **Efecto del caudal sobre la edad (R):** R = (edad variante − edad control) / 5,308 d, con 5,308 d = P5–P95 de la edad media de la bahía en los **704** miembros. Hay tres números distintos y no son intercambiables: (i) **−0,23**: efecto de multiplicar el caudal por 1,70 estimado por regresión sobre los 704 miembros (inyección en el fondo, como todo el conjunto; `resultados/jica_caudales_extra.txt`); (ii) **−0,447**: m0003 de la fase II (capa superior, caudal ×1,70) frente al control m0000 (fondo, ×1), que mezcla el efecto de la capa de inyección (−0,105, m0001 frente a m0000) con el del caudal; (iii) **−0,342**: m0003 frente a m0001 (los dos en capa superior), es decir, el caudal ×1,70 solo, con esa inyección. Para «cuánto baja la edad al subir el caudal» usar (i) si se habla del conjunto y (iii) si se habla de la corrida dedicada; −0,447 solo con la nota de que incluye la inyección.
+- **P5–P95 de la edad de la bahía, por población:** 5,43–10,74 d (ancho 5,308): los **704** miembros válidos (`jica_caudales_extra.txt`, escala de R); 5,583–10,42 d (ancho 4,837): los **128** miembros de los bloques A+B, el conjunto principal del artículo (mediana 7,8 d); 5,45–10,71 d (ancho 5,252): los **64** del bloque A sin calor, la referencia de «5,4 d frente a 5,3 d». No mezclar.
+- **Corriente en la estación 1 (tabla 4.20, dic; 13,6 m de profundidad):** observado 15,9 / 16,3 / 17,1 cm/s (superficie, 5 m, 10 m). Modelo: fase II (2016) 9,6–11,0 / 3,7–3,8 / 7,0–8,4; 2002, diciembre, ventana principal 6,3–7,4 / 2,9–3,0 / 4,7–4,9. La regla (c) da CONTRADICE en los dos juegos. «3–11» y «4–11» de los pronts anteriores mezclaban profundidades: descartados.
+- **Estratificación frente a lo observado:** el cociente va de 3,7 (3,7/0,99) a 14,5 (5,5/0,38); dar los rangos, no «4–10 veces».
 
 ## 3. Orden de secciones propuesto
 
@@ -48,7 +55,7 @@ Sobre la estructura actual de V3 (Introduction · Study area · Methods · Resul
 
 **Versión A, escribible ya (sin la inversa)** — 149 palabras:
 
-> Bays without surveys or gauges are modelled from global data, and the spread of an ensemble over uncertain inputs is read as the answer's uncertainty. That spread covers one model structure and one inventory of inputs. We test both in Havana Bay, Cuba, with a three-dimensional SCHISM model from public data and a 704-member Sobol ensemble of nine inputs. An estuarine circulation driven by river water, not the tide, renews the bay; dry-season water age is 7.8 days (5.6–10.4), set mostly by discharge. The air–sea heat flux raised it as much as all nine inputs together. Yet with the inventoried river inflow the model is too salty at the surface, stratifies four to ten times too weakly and has weaker channel currents than the 2002 surveys; that year's weather and drains close at most 32% of the salinity gap. The buoyancy budget, not the inputs ranked, limits the answer.
+> Bays without surveys or gauges are modelled from global data, and the spread of an ensemble over uncertain inputs is read as the answer's uncertainty. That spread covers one model structure and one inventory of inputs. We test both in Havana Bay, Cuba, with a three-dimensional SCHISM model from public data and a 704-member Sobol ensemble of nine inputs. An estuarine circulation driven by river water, not the tide, renews the bay; dry-season water age is 7.8 days (5.6–10.4), set mostly by discharge. The air–sea heat flux raised it as much as all nine inputs together. Yet with the inventoried river inflow the model is too salty at the surface, stratifies four to fourteen times too weakly and has weaker channel currents than the 2002 surveys; that year's weather and drains close at most 32% of the salinity gap. The buoyancy budget, not the inputs ranked, limits the answer.
 
 **Versión B (con la inversa):** se sustituye la última frase por una de tres, según la lectura: APORTES («An inflow of N m³ s⁻¹, N times the inventory, reproduces both salinity and stratification and gives an age of X days»), MEZCLA («More fresh water freshens the surface but does not stratify the channel: vertical mixing in the model, not the inflow, is the limit»), NO ALCANZA («Even eight times the inventoried inflow does not reproduce the surface salinity»). Con APORTES Y MEZCLA se escribe la de APORTES con la salvedad de que la estratificación sigue algo por debajo.
 
@@ -88,6 +95,6 @@ En los cuatro casos el artículo sigue teniendo un resultado publicable: la tesi
 
 1. «Es un modelo sin ajustar». Respuesta: no se ajustó a propósito; las pruebas estaban preregistradas y la inversa es exploratoria y declarada como tal. Hay que decirlo en métodos, no en la discusión.
 2. «El hueco puede ser de la campaña (2002) frente a 2016». Cubierto por 2002: cierra como mucho el 32 %.
-3. «Sin evaporación el modelo está sesgado en el sentido observado». Cierto y está en límites; no puede explicar una estratificación 4–10 veces menor, pero no se ha probado.
+3. «Sin evaporación el modelo está sesgado en el sentido observado». Cierto y está en límites; no puede explicar una estratificación 4 a 14 veces menor, pero no se ha probado.
 4. «Landsat mide la piel». Está en límites; el interior y las tres distancias dan lo mismo.
 5. «Un solo año de forzamiento para las pruebas». Cierto: 2016 en el conjunto, 2002 en las comparaciones.

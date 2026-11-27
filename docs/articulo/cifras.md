@@ -194,7 +194,26 @@ Resultado (regla del protocolo: robusta si se cumple en los 4 casos): **R1** (T_
 
 ### Salinidad superficial con el forzamiento de 2002 (25-nov; `scripts/dos2002.py` → `resultados/dos2002.txt`; lectura fijada en `docs/protocolo_2002.md`, 88aa4c9)
 
-Hueco de la fase II: mediana de S11 de los 704 = 35,37 frente a 31,25 observado en dic 2002 (+4,12) y 32,85 en oct (+2,52). Corridas de 122 d desde el 1-sep-2002 con ERA5 + OISST 2002, ríos en capa superior: m0000 tabla 4.8 (2,14 m³/s), m0001 + drenes S4–S6 en Atarés (3,64), m0002 + escorrentía de la lluvia ERA5 (4,72 m³/s de media; 360 mm en 122 d). **Diciembre (ventana 10–20-dic): S11 35,01 / 34,63 / 34,23; cierre del hueco 0,09 / 0,18 / 0,28; ΔS fondo–superficie 0,38 / 0,73 / 0,99 frente a 3,7–5,5 observado. Conclusión preregistrada: PARCIAL** (solo m0002 pasa de 0,25; con 2–31-dic: 0,14 / 0,25 / 0,32). Octubre: cierre 0,25 / 0,34 / 0,42; ΔS 0,8–1,2 frente a 2,7–3,5. No dar «el hueco se explica por 2002»: se cierra como mucho el 28 % (32 % con la ventana ancha) y la estratificación es 4–10 veces menor que la observada en las tres variantes. No se probó evaporación directa; C y áreas de la escorrentía son supuestos. La edad de 2002 (11,3 / 9,1 / 7,7 d) no es estacionaria (deriva +0,16 a +0,48 d/d): no usarla.
+Hueco de la fase II: mediana de S11 de los 704 = 35,37 frente a 31,25 observado en dic 2002 (+4,12) y 32,85 en oct (+2,52). Corridas de 122 d desde el 1-sep-2002 con ERA5 + OISST 2002, ríos en capa superior: m0000 tabla 4.8 (2,14 m³/s), m0001 + drenes S4–S6 en Atarés (3,64), m0002 + escorrentía de la lluvia ERA5 (4,72 m³/s de media; 360 mm en 122 d). **Diciembre (ventana 10–20-dic): S11 35,01 / 34,63 / 34,23; cierre del hueco 0,09 / 0,18 / 0,28; ΔS fondo–superficie 0,38 / 0,73 / 0,99 frente a 3,7–5,5 observado. Conclusión preregistrada: PARCIAL** (solo m0002 pasa de 0,25; con 2–31-dic: 0,14 / 0,25 / 0,32). Octubre: cierre 0,25 / 0,34 / 0,42; ΔS 0,8–1,2 frente a 2,7–3,5. No dar «el hueco se explica por 2002»: se cierra como mucho el 28 % (32 % con la ventana ancha) y la estratificación es 4 a 14 veces menor que la observada (3,7/0,99 a 5,5/0,38) en las tres variantes. No se probó evaporación directa; C y áreas de la escorrentía son supuestos. La edad de 2002 (11,3 / 9,1 / 7,7 d) no es estacionaria (deriva +0,16 a +0,48 d/d): no usarla.
+
+### Landsat y 2002: citas y hashes para Disponibilidad de datos (27-nov; commits del repo de trabajo, privado)
+
+**Datos Landsat:** Landsat 8–9 OLI/TIRS Collection 2 Level-2, producto de temperatura superficial (banda ST_B10, 30 m remuestreada desde los 100 m de TIRS; 234 escenas válidas 2014-01-25 a 2025-12-17: Landsat 8, 175; Landsat 9, 59), leídas del catálogo STAC público de Microsoft Planetary Computer (colección `landsat-c2-l2`, sin registro). Cita recomendada por USGS (página del producto, revisada 2024): *Earth Resources Observation and Science (EROS) Center. (2020). Landsat 8-9 Operational Land Imager / Thermal Infrared Sensor Level-2, Collection 2 [dataset]. U.S. Geological Survey. https://doi.org/10.5066/P9OGBGM6.* La página no da número de versión (solo «Collection 2»). Limitación documentada por USGS: error conocido del producto ST con nubes y sombras de nube (Cook et al., 2014); se descartan relleno, nube, nube dilatada y sombra con QA_PIXEL.
+
+| Qué | Commit (completo) | Fecha |
+|---|---|---|
+| X3 (V3-3): lectura fijada antes de descargar | `9f09617172b32eb1547376e12afefbab0d857f79` | 17-nov |
+| X3: correcciones técnicas de firma de URL (V3-3b, V3-3c; sin cambio de lectura) | `16eef5e71a67019a4fbf69fd942f9e6549a3d30f`, `3830de5a0b61c7a46eb41d70943c22d17dc95bbc` | 17-nov |
+| X3: resultado (V3-3d, 234 escenas) | `de77a9850ee1dd3a8601e1ddd3e9d55f1e49ac5f` | 17-nov |
+| X3: comparación con el modelo con calor (V3-3e) | `5c52cad01a91443c7dd721961a7349c57587842a` | 22-nov |
+| V3-3f (interior): lectura fijada antes de descargar | `db9a044d8bbb267f21504e92fe4343a0aacead95` | 22-nov |
+| V3-3f: resultado | `9c057e44c1a21e22cd39e60759423712dab29f1a` | 23-nov |
+| 2002: lectura fijada antes de generar | `88aa4c9d117d6f54510d92d48f7b634f89f56f4e` | 22-nov |
+| 2002: arreglo de código (sflux; sin cambio de diseño) | `2d4d9392c73707f858fcbf5c4275f5b334e8d9fa` | 24-nov |
+| 2002: resultado (PARCIAL) | `98f22056ff769473ed184b6c86e99a867e0a6af0` | 25-nov |
+| Prueba inversa: lectura fijada antes de generar | `87185cd884a8c582f972832c8493a95cf0d1cdc7` | 26-nov |
+
+Como todos los hashes de este repo, solo se pueden verificar si el repositorio se hace público; en el texto citar la fecha y el protocolo (`protocolo_metricas_conjunto.md` V3-3 y V3-3f; `protocolo_2002.md`; `protocolo_inversa2002.md`).
 
 ### Superado (no usar)
 

@@ -22,7 +22,7 @@ Ventana 2–31-dic: cierre 0,14 / 0,25 / 0,32 (misma conclusión). Octubre (info
 |---|---|---|---|
 | Salinidad superficial, 11 estaciones, dic 2002 | 34,2–35,2 | 31,25 | fase II y 2002 |
 | Estratificación ΔS | 0,4–1,1 | 3,7–5,5 | ídem |
-| Corriente en la estación 1 del canal | 4–11 cm/s | 16–17 cm/s | tabla 4.20; fase II y 2002 |
+| Corriente en la estación 1 (superficie / 5 m / 10 m) | 6,3–11,0 / 2,9–3,8 / 4,7–8,4 cm/s | 15,9 / 16,3 / 17,1 cm/s | tabla 4.20; fase II y 2002 |
 | Bahía − mar en la estación fría | −2,54 °C (con calor) | +0,45 °C | Landsat 2014–2025 |
 
 Lectura común (hipótesis que se está probando, no resultado): **la bahía real tiene más flotabilidad (agua dulce y quizá calor) que la que dan los aportes inventariados, o el modelo mezcla de más en la vertical.** Cuatro tipos de observación independientes, dos años de forzamiento y siete variantes de caudal responden de forma monótona y coherente: no hay indicio de fallo de código.
@@ -54,7 +54,7 @@ Caso m0002 de 2002 con caudal de ríos y drenes ×2, ×4, ×8 (≈ 8, 16, 30 m³
 | Sitio | Antes | Después |
 |---|---|---|
 | Resumen / mensaje | La bahía se renueva en ~una semana por intercambio de densidad | La renovación la controla el intercambio de densidad; el caudal de agua dulce es el control dominante y las observaciones indican que los aportes inventariados lo infraestiman (cifra de edad pendiente de la prueba inversa) |
-| Comparación con JICA | Hueco de +4,12 con H6 (2016 sin lluvia) sin probar | Con forzamiento de 2002, drenes y lluvia se cierra ≤ 28 % (32 % ventana ancha); ΔS 4–10 veces menor en todas las variantes |
+| Comparación con JICA | Hueco de +4,12 con H6 (2016 sin lluvia) sin probar | Con forzamiento de 2002, drenes y lluvia se cierra ≤ 28 % (32 % ventana ancha); ΔS 0,4–1,0 frente a 3,7–5,5 en todas las variantes |
 | Landsat | +0,83 °C bahía − mar en invierno, objeción de costa abierta | Se mantiene con solo el interior (+0,45 °C, IC95 +0,20 a +0,81) |
 | Flujo de calor | Duplica la edad (7,6 → 13,2 d) | Sensibilidad estructural cuyo estado invernal contradicen las observaciones; no usar como estimación |
 | Discusión | Limitaciones del modelo una por una | Una síntesis: cuatro observaciones, misma dirección (tabla del apartado 2) |
