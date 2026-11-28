@@ -21,6 +21,7 @@ MES = "2002-12"
 F2 = [("Rivers at bottom (control)", 0), ("Rivers in top layer", 1), ("Rivers in whole column", 2), ("Top layer, discharge x1.7", 3)]
 D2 = [("Table 4.8 rivers", 0), ("+ drains S4-S6", 1), ("+ drains + ERA5 runoff", 2)]
 C16, C02, COBS, CENS = "#0072B2", "#D55E00", "#333333", "#BBBBBB"
+CCAL = "#b91c1c"   # flujo de calor: el rojo del resto del articulo
 
 
 def corriente(z):
@@ -71,7 +72,7 @@ def main():
     for off, (blk, col, etq) in zip((-0.16, 0.16), ((W, "#7F7F7F", "Whole bay"), (I, "#222222", "Interior > 200 m"))):
         v = [blk[k][1] for k in ("fria", "calida")]; lo = [blk[k][2] for k in ("fria", "calida")]; hi = [blk[k][3] for k in ("fria", "calida")]
         d.errorbar(xs + off, v, yerr=[np.array(v) - lo, np.array(hi) - v], fmt="s", color=col, ms=4, capsize=2, lw=0.8, label=f"Landsat, {etq}")
-    d.plot(xs, list(M), "D", color=C16, ms=4.5, label="Model with heat flux (2016)"); d.axhline(0, color=COBS, lw=0.5)
+    d.plot(xs, list(M), "D", color=CCAL, ms=4.5, label="Model with heat flux (2016)"); d.axhline(0, color=COBS, lw=0.5)
     d.set_xticks(xs); d.set_xticklabels(["Cool season (Nov-Mar)", "Warm season (Jun-Sep)"]); d.set_ylabel("Bay - open sea (deg C)"); d.set_title("(d) Surface temperature", loc="left", fontsize=8); d.legend(frameon=False, fontsize=5.8, loc="upper left")
     c.text(0.02, 0.97, "dots: Phase II (blue) and 2002 (orange) variants, left to right as in (a)", transform=c.transAxes, fontsize=5.5, va="top", color="#555555")
     for q in ax.ravel(): q.spines[["top", "right"]].set_visible(False)
