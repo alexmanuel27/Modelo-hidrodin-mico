@@ -212,12 +212,29 @@ Hueco de la fase II: mediana de S11 de los 704 = 35,37 frente a 31,25 observado 
 | 2002: arreglo de código (sflux; sin cambio de diseño) | `2d4d9392c73707f858fcbf5c4275f5b334e8d9fa` | 24-nov |
 | 2002: resultado (PARCIAL) | `98f22056ff769473ed184b6c86e99a867e0a6af0` | 25-nov |
 | Prueba inversa: lectura fijada antes de generar | `87185cd884a8c582f972832c8493a95cf0d1cdc7` | 26-nov |
+| Prueba inversa: resultado (NO ALCANZA) | `2fa5b1962075f83fad3b387f82581aa7196c60f0` | 28-nov |
 
 Como todos los hashes de este repo, solo se pueden verificar si el repositorio se hace público; en el texto citar la fecha y el protocolo (`protocolo_metricas_conjunto.md` V3-3 y V3-3f; `protocolo_2002.md`; `protocolo_inversa2002.md`).
 
 ### Superado (no usar)
 
 Las cifras provisionales del 17-oct que hay en main.tex sec. 6.1 (2 miembros de 90 d, M2 de 0,15 m, sin ríos: edad 28–37 d, 55–76 % del volumen > 30 d, caudal 64–74 frente a 66 del prisma) y el conjunto de 640.
+
+### Prueba inversa de 2002: resultado (28-nov, `resultados/inversa2002.txt`, `protocolo_inversa2002.md`)
+
+Exploratoria y declarada como tal. Ríos y drenes del caso m0002 de 2002 escalados ×1/2/4/8; escorrentía ERA5 sin escalar.
+
+| QFAC | Q medio (m³/s) | veces tabla 4.8 | S11 dic (obs 31,25) | ΔS nodo dic (obs 3,7–5,5) | corriente est. 1 sup / 5 m / 10 m (cm/s; obs 15,9 / 16,3 / 17,1) |
+|---|---|---|---|---|---|
+| 1 | 4,71 | 2,2 | 34,23 | 0,99 | 7,4 / 3,0 / 4,9 |
+| 2 | 8,35 | 3,9 | 33,16 | 2,02 | 9,1 / 3,1 / 7,3 |
+| 4 | 15,63 | 7,3 | 32,44 | 2,65 | 9,6 / 3,2 / 7,9 |
+| 8 | 30,19 | 14,1 | 31,84 | 3,01 | 10,5 / 3,5 / 7,8 |
+
+- Lectura fijada (dic, decide): **NO ALCANZA**; la sensibilidad (2–31-dic) da lo mismo. Monótono: S11 baja y ΔS sube con Q. No hay paso 2.
+- Frase fijada: «Ni con ocho veces el caudal inventariado se reproduce la superficie». Precisar: ocho veces ríos + drenes del caso de 2002 = 30 m³/s de media, 14 veces la tabla 4.8.
+- Informativo: octubre APORTES Y MEZCLA (S11 llega a 32,85 con 17,9 m³/s, ×8,3 de la tabla 4.8; ΔS ahí 2,33, por debajo de 2,7). La corriente del canal casi no responde al caudal (a 5 m sigue en 1/5 de la observada). Edad 7,66 / 4,29 / 3,02 / 2,57 d, ninguna estacionaria: **no usar**.
+- Descriptivo, no lectura: ΔS crece cada vez menos por duplicación (+1,03, +0,63, +0,36); con 30 m³/s la estratificación sigue en 3,0, por debajo del mínimo observado.
 
 ## Highlights
 
