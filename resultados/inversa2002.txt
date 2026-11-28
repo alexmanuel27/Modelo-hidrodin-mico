@@ -1,0 +1,40 @@
+Prueba inversa 2002 (docs/protocolo_inversa2002.md). Caudal medio de agua dulce por caso (suma de vsource.th):
+  QFAC 1: 4.71 m3/s (runs/dos2002/m0002)
+  QFAC 2: 8.35 m3/s (runs/inversa2002/m0000)
+  QFAC 4: 15.63 m3/s (runs/inversa2002/m0001)
+  QFAC 8: 30.19 m3/s (runs/inversa2002/m0002)
+--- 2002-12 (DECIDE); observado S11 31.25
+  [principal] QFAC 1 (4.71 m3/s): S11 34.23; cierre +0.277 -> parcial; (b) dS nodo +0.99, 300 m +0.89 -> CONTRADICE
+  [principal] QFAC 2 (8.35 m3/s): S11 33.16; cierre +0.537 -> explica; (b) dS nodo +2.02, 300 m +1.83 -> PARCIAL
+  [principal] QFAC 4 (15.63 m3/s): S11 32.44; cierre +0.711 -> explica; (b) dS nodo +2.65, 300 m +2.44 -> PARCIAL
+  [principal] QFAC 8 (30.19 m3/s): S11 31.84; cierre +0.856 -> explica; (b) dS nodo +3.01, 300 m +2.78 -> PARCIAL
+  [principal] monotono (S11 baja y dS sube con el caudal): si; S11 no llega a 31.25 ni con 30.2 m3/s (minimo 31.84); dS no llega a 3.7 (maximo +3.01) -> NO ALCANZA
+  [sensibilidad] QFAC 1 (4.71 m3/s): S11 34.03; cierre +0.324 -> parcial; (b) dS nodo +1.05, 300 m +0.93 -> CONTRADICE
+  [sensibilidad] QFAC 2 (8.35 m3/s): S11 33.30; cierre +0.502 -> explica; (b) dS nodo +1.82, 300 m +1.65 -> CONTRADICE
+  [sensibilidad] QFAC 4 (15.63 m3/s): S11 32.59; cierre +0.676 -> explica; (b) dS nodo +2.44, 300 m +2.24 -> PARCIAL
+  [sensibilidad] QFAC 8 (30.19 m3/s): S11 31.92; cierre +0.838 -> explica; (b) dS nodo +2.86, 300 m +2.64 -> PARCIAL
+  [sensibilidad] monotono (S11 baja y dS sube con el caudal): si; S11 no llega a 31.25 ni con 30.2 m3/s (minimo 31.92); dS no llega a 3.7 (maximo +2.86) -> NO ALCANZA
+  LECTURA 2002-12: NO ALCANZA
+--- 2002-10 (informativo, misma regla); observado S11 32.85
+  [principal] QFAC 1 (4.71 m3/s): S11 34.30; cierre +0.423 -> parcial; (b) dS nodo +1.20, 300 m +1.11 -> CONTRADICE
+  [principal] QFAC 2 (8.35 m3/s): S11 33.58; cierre +0.710 -> explica; (b) dS nodo +1.86, 300 m +1.75 -> PARCIAL
+  [principal] QFAC 4 (15.63 m3/s): S11 32.97; cierre +0.951 -> explica; (b) dS nodo +2.28, 300 m +2.15 -> PARCIAL
+  [principal] QFAC 8 (30.19 m3/s): S11 32.36; cierre +1.195 -> explica; (b) dS nodo +2.57, 300 m +2.41 -> PARCIAL
+  [principal] monotono (S11 baja y dS sube con el caudal): si; S11 llega a 32.85 con 17.9 m3/s (x3.8 del caso de 2002, x8.3 de la tabla 4.8); dS a ese caudal +2.33; dS no llega a 2.7 (maximo +2.57) -> APORTES Y MEZCLA
+  [sensibilidad] QFAC 1 (4.71 m3/s): S11 34.26; cierre +0.438 -> parcial; (b) dS nodo +1.23, 300 m +1.13 -> CONTRADICE
+  [sensibilidad] QFAC 2 (8.35 m3/s): S11 33.64; cierre +0.687 -> explica; (b) dS nodo +1.78, 300 m +1.64 -> PARCIAL
+  [sensibilidad] QFAC 4 (15.63 m3/s): S11 33.06; cierre +0.917 -> explica; (b) dS nodo +2.19, 300 m +2.05 -> PARCIAL
+  [sensibilidad] QFAC 8 (30.19 m3/s): S11 32.44; cierre +1.163 -> explica; (b) dS nodo +2.52, 300 m +2.34 -> PARCIAL
+  [sensibilidad] monotono (S11 baja y dS sube con el caudal): si; S11 llega a 32.85 con 19.5 m3/s (x4.1 del caso de 2002, x9.1 de la tabla 4.8); dS a ese caudal +2.30; dS no llega a 2.7 (maximo +2.52) -> APORTES Y MEZCLA
+  LECTURA 2002-10: APORTES Y MEZCLA
+(c) correntimetro, estacion 1, diciembre (tabla 4.20; informativo, regla de la fase II: confirma 0,5 <= r <= 2 en todos los niveles, contradice < 0,25 o > 4):
+  QFAC 1: sup 7.4, 5 m 3.0, 10 m 4.9 cm/s (obs 15.9, 16.3, 17.1); r = 0.47, 0.18, 0.29 -> CONTRADICE
+  QFAC 2: sup 9.1, 5 m 3.1, 10 m 7.3 cm/s (obs 15.9, 16.3, 17.1); r = 0.57, 0.19, 0.43 -> CONTRADICE
+  QFAC 4: sup 9.6, 5 m 3.2, 10 m 7.9 cm/s (obs 15.9, 16.3, 17.1); r = 0.60, 0.20, 0.46 -> CONTRADICE
+  QFAC 8: sup 10.5, 5 m 3.5, 10 m 7.8 cm/s (obs 15.9, 16.3, 17.1); r = 0.66, 0.22, 0.46 -> CONTRADICE
+Edad de la bahia (ultimos 30 d; informativo, sin veredicto; con calor, como dos2002):
+  QFAC 1: 7.66 d, deriva +0.156 d/d (no estacionaria), equilibrio ajustado nan d
+  QFAC 2: 4.29 d, deriva +0.259 d/d (no estacionaria), equilibrio ajustado nan d
+  QFAC 4: 3.02 d, deriva +0.175 d/d (no estacionaria), equilibrio ajustado nan d
+  QFAC 8: 2.57 d, deriva +0.115 d/d (no estacionaria), equilibrio ajustado nan d
+PASO 2: no se corre (la lectura de diciembre no es APORTES ni APORTES Y MEZCLA).
