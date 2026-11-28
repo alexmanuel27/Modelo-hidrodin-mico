@@ -15,10 +15,14 @@ Everything needed to reproduce *"What can be known about flushing in a bay witho
 | `datos/marea/` | EOT20 tidal harmonics around the bay | CC BY 4.0 (EOT20, Hart-Davis et al. 2021) |
 | `datos/forzamiento/sflux/` | ERA5 atmospheric forcing converted to SCHISM `sflux` | Copernicus licence (contains modified Copernicus Climate Change Service information) |
 | `datos/conjunto/` | Saltelli ensemble design (704 members, 9 inputs) and post-processing weights (zones, Sentinel-2 grid, channel section) | CC BY 4.0 |
-| `resultados/` | Analytical tidal-prism control; ensemble summaries and Sobol indices (when available) | CC BY 4.0 |
+| `resultados/` | Post-processed results of every analysis; per-member summaries of the mechanism, robustness, tracer, salinity, heat-flux, multi-year, 2002 and inverse-test runs (`resultados/<family>/mNNNN/`) | CC BY 4.0 |
+| `docs/protocolo_*.md` | Analysis protocols, each with its readings fixed before the runs and a dated log | CC BY 4.0 |
+| `docs/historial/` | Full version history of each protocol (`git log -p` exported from the working repository; commit hashes and dates refer to that repository) | CC BY 4.0 |
 | `scripts/` | Full processing chain, from downloads to post-processing | MIT |
 | `cluster/` | SCHISM build and Slurm templates for CÉCI clusters | MIT |
 | `docs/figuras/` | Working figures | CC BY 4.0 |
+
+Not included for size: the per-member summaries of the 704-member ensemble and of the 64-member heat-flux ensemble (~2 GB), deposited separately on Zenodo (DOI: to be added) and built with `ZENODO=1 bash scripts/preparar_publicacion.sh`.
 
 Not included (licence or size), but downloaded by the scripts: the chart scans (Harvard GeoTIFF, Leventhal JPEG), the harbour-pilot PDF and the JICA (2004) report (cited, copyrighted), raw ERA5 (Copernicus CDS account), FES2022 (free AVISO+ account), SCHISM source code (Apache 2.0, commit 09f407e8).
 
