@@ -236,6 +236,13 @@ Exploratoria y declarada como tal. Ríos y drenes del caso m0002 de 2002 escalad
 - Informativo: octubre APORTES Y MEZCLA (S11 llega a 32,85 con 17,9 m³/s, ×8,3 de la tabla 4.8; ΔS ahí 2,33, por debajo de 2,7). La corriente del canal casi no responde al caudal (a 5 m sigue en 1/5 de la observada). Edad 7,66 / 4,29 / 3,02 / 2,57 d, ninguna estacionaria: **no usar**.
 - Descriptivo, no lectura: ΔS crece cada vez menos por duplicación (+1,03, +0,63, +0,36); con 30 m³/s la estratificación sigue en 3,0, por debajo del mínimo observado.
 
+### Comprobaciones del 3-dic (revisión V4)
+
+- **Tabla 4.19, diciembre de 2002, superficie:** creciente 32,2 ± 1,0; bajamar 30,3 ± 3,5 (DE entre estaciones). La media 31,25 y la banda de la Fig. S1 (±2,25 = media de las dos DE) salen de ahí. Con fases por separado: QFAC 2 (S11 33,16) cae dentro en bajamar (33,04) y fuera en creciente (33,27 > 33,2); QFAC 4 (32,44) y QFAC 8 (31,84) caen dentro en las dos fases; QFAC 1 (34,23) fuera en las dos. Con la banda de la figura (29,0–33,5), las tres dentro. La DE de bajamar (3,5) es grande: «dentro de ±1 DE» es un criterio flojo.
+- **Cierres de 2002 respecto a la variante de 2016 con ríos en superficie** (m0001 de salinidad, S11 35,092; denominador 35,092 − 31,25 = 3,842): 0,022 / 0,121 / 0,225 (tabla 4.8 / + drenes / + escorrentía). Correcto como cálculo. Las cifras oficiales del protocolo usan la mediana de los 704 (35,37; hueco 4,12): 0,088 / 0,180 / 0,277. Si se dan las dos, decir el denominador de cada una.
+- **Perfil del canal (22/27, `resultados/analisis_x_perfil.txt`):** son tres miembros del conjunto de 704 (m0000–m0002: forzamiento 2016, 120 d, días 91–120, sin calor, ríos en el fondo, qfac 1,65 / 0,52 / 0,35), no las variantes de la fase II. Se comparan con la tabla 4.11 (Canal de Entrada: junio de 2001 y pleamar y bajamar de noviembre de 2001); 3 niveles × 3 observaciones × 3 miembros = 27.
+- **Salinidad del mar fuera de la bahía (JICA 2004, vol. V, tabla 4.11, CIMAB):** no hay estación exterior en 2002. En 2001 hay dos: Caleta de San Lázaro (superficie 36,00 en junio, 36,10 en bajamar de noviembre; 36,3–36,4 en medio y fondo) y Playa del Chivo (35,56 y 35,46 en superficie; está en la desembocadura del colector, no representa mar abierto). Con el borde del modelo a 36, un borde a 36,0–36,1 no explica nada del hueco de 4,12; uno a 35,5 explicaría ≈ 0,12 (estimación de primer orden, no corrida). GLORYS12 para sep–dic de 2002: `scripts/descargar_glorys_2002.sh` (pendiente de que Alex lo ejecute).
+
 ## Highlights
 
 - "Tidal excursion is shorter than the entrance channel: the tide alone flushes poorly" → sigue valiendo (0,41 del canal) y ahora lo confirma el modelo (166 d con solo marea).
