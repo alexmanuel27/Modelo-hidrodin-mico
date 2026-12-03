@@ -58,3 +58,4 @@ La edad no se usa: con calor no llega a ser estacionaria en 122 d.
 
 ## Registro
 - 2026-12-03 — Protocolo, `scripts/mezcla2002.py` (autoprueba ok; sin corridas da «pendiente»), acción `mezcla2002` de `conjunto.py` y variables `ITR_MET` y `H_TVD` de `caso_real.py` commiteados antes de generar ninguna corrida.
+- 2026-12-03 — Generadas y lanzadas en lemaitre4 las tres corridas. Comprobado en el Mac: m0000 itr_met 3, h_tvd 5, diffmin 1e-7, Q 4,71; m0001 itr_met 4, h_tvd 1, diffmin 1e-6, Q 4,71; m0002 itr_met 3, h_tvd 5, diffmin 1e-7, Q 15,63 m³/s.
