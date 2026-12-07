@@ -62,3 +62,4 @@ La corrida se para o da NaN → NO EVALUABLE.
 
 ## Registro
 - 2026-12-07 — Protocolo, `scripts/turbulencia2002.py` (autoprueba ok; sin corridas da «pendiente»), acción `turbulencia2002` de `conjunto.py` y variables `DIFFMAX`, `ITUR`, `DFV0` y `DFH0` de `caso_real.py` commiteados antes de generar ninguna corrida.
+- 2026-12-07 — Generadas y lanzadas en lemaitre4 las dos corridas. Comprobado: m0000 diffmax.gr3 = 0,001; m0001 itur = 0, dfv0 = 1.e-3, dfh0 = 1.e-6.
