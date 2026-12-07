@@ -1,0 +1,35 @@
+X1, menos mezcla en el caso de 2002 (docs/protocolo_mezcla2002.md). Base: rios + drenes + escorrentia ERA5, rios en capa superior, calor.
+--- 2002-12 (DECIDE); observado S11 31.25 (creciente 32.2 +- 1.0, bajamar 30.3 +- 3.5)
+  [principal] base (dos2002/m0002): S11 34.23 (cr fuera, ba fuera de +-1 DE); cierre +0.277 -> parcial; (b) dS nodo +0.99, 300 m +0.89 -> CONTRADICE
+  [principal] (a) DIFFMIN 1e-7: S11 34.24 (cr fuera, ba fuera de +-1 DE); cierre +0.275 -> parcial; (b) dS nodo +1.06, 300 m +0.95 -> CONTRADICE
+  [principal] (b) WENO, h_tvd 1 m: no evaluable (WENO con h_tvd 1 m: mas de 9 h de calculo sin completar un dia simulado (7-10 de 122 dias); sin NaN ni fatal.error; cancelada el 7-dic por coste)
+  [principal] (c) DIFFMIN 1e-7, QFAC 4: S11 32.45 (cr dentro, ba dentro de +-1 DE); cierre +0.709 -> explica; (b) dS nodo +2.65, 300 m +2.44 -> PARCIAL
+  [principal] ref. (c): QFAC 4, mezcla de base (inversa2002/m0001): S11 32.44 (cr dentro, ba dentro de +-1 DE); cierre +0.711 -> explica; (b) dS nodo +2.65, 300 m +2.44 -> PARCIAL
+  [principal] lectura por variante: (a) DIFFMIN 1e-7 -> MEZCLA NO PRINCIPAL; (b) WENO, h_tvd 1 m -> NO EVALUABLE  => MEZCLA NO PRINCIPAL
+  [sensibilidad] base (dos2002/m0002): S11 34.03 (cr fuera, ba fuera de +-1 DE); cierre +0.324 -> parcial; (b) dS nodo +1.05, 300 m +0.93 -> CONTRADICE
+  [sensibilidad] (a) DIFFMIN 1e-7: S11 34.03 (cr fuera, ba fuera de +-1 DE); cierre +0.326 -> parcial; (b) dS nodo +1.01, 300 m +0.90 -> CONTRADICE
+  [sensibilidad] (b) WENO, h_tvd 1 m: no evaluable (WENO con h_tvd 1 m: mas de 9 h de calculo sin completar un dia simulado (7-10 de 122 dias); sin NaN ni fatal.error; cancelada el 7-dic por coste)
+  [sensibilidad] (c) DIFFMIN 1e-7, QFAC 4: S11 32.59 (cr dentro, ba dentro de +-1 DE); cierre +0.674 -> explica; (b) dS nodo +2.44, 300 m +2.25 -> PARCIAL
+  [sensibilidad] ref. (c): QFAC 4, mezcla de base (inversa2002/m0001): S11 32.59 (cr dentro, ba dentro de +-1 DE); cierre +0.676 -> explica; (b) dS nodo +2.44, 300 m +2.24 -> PARCIAL
+  [sensibilidad] lectura por variante: (a) DIFFMIN 1e-7 -> MEZCLA NO PRINCIPAL; (b) WENO, h_tvd 1 m -> NO EVALUABLE  => MEZCLA NO PRINCIPAL
+  LECTURA 2002-12: MEZCLA NO PRINCIPAL
+--- 2002-10 (informativo, misma regla); observado S11 32.85 (creciente 32.4 +- 1.5, bajamar 33.3 +- 0.9)
+  [principal] base (dos2002/m0002): S11 34.30 (cr fuera, ba fuera de +-1 DE); cierre +0.423 -> parcial; (b) dS nodo +1.20, 300 m +1.11 -> CONTRADICE
+  [principal] (a) DIFFMIN 1e-7: S11 34.29 (cr fuera, ba fuera de +-1 DE); cierre +0.427 -> parcial; (b) dS nodo +1.21, 300 m +1.12 -> CONTRADICE
+  [principal] (b) WENO, h_tvd 1 m: no evaluable (WENO con h_tvd 1 m: mas de 9 h de calculo sin completar un dia simulado (7-10 de 122 dias); sin NaN ni fatal.error; cancelada el 7-dic por coste)
+  [principal] (c) DIFFMIN 1e-7, QFAC 4: S11 33.03 (cr dentro, ba dentro de +-1 DE); cierre +0.928 -> explica; (b) dS nodo +2.23, 300 m +2.11 -> PARCIAL
+  [principal] ref. (c): QFAC 4, mezcla de base (inversa2002/m0001): S11 32.97 (cr dentro, ba dentro de +-1 DE); cierre +0.951 -> explica; (b) dS nodo +2.28, 300 m +2.15 -> PARCIAL
+  [principal] lectura por variante: (a) DIFFMIN 1e-7 -> MEZCLA NO PRINCIPAL; (b) WENO, h_tvd 1 m -> NO EVALUABLE  => MEZCLA NO PRINCIPAL
+  [sensibilidad] base (dos2002/m0002): S11 34.26 (cr fuera, ba fuera de +-1 DE); cierre +0.438 -> parcial; (b) dS nodo +1.23, 300 m +1.13 -> CONTRADICE
+  [sensibilidad] (a) DIFFMIN 1e-7: S11 34.24 (cr fuera, ba fuera de +-1 DE); cierre +0.447 -> parcial; (b) dS nodo +1.27, 300 m +1.16 -> CONTRADICE
+  [sensibilidad] (b) WENO, h_tvd 1 m: no evaluable (WENO con h_tvd 1 m: mas de 9 h de calculo sin completar un dia simulado (7-10 de 122 dias); sin NaN ni fatal.error; cancelada el 7-dic por coste)
+  [sensibilidad] (c) DIFFMIN 1e-7, QFAC 4: S11 33.05 (cr dentro, ba dentro de +-1 DE); cierre +0.922 -> explica; (b) dS nodo +2.21, 300 m +2.07 -> PARCIAL
+  [sensibilidad] ref. (c): QFAC 4, mezcla de base (inversa2002/m0001): S11 33.06 (cr dentro, ba dentro de +-1 DE); cierre +0.917 -> explica; (b) dS nodo +2.19, 300 m +2.05 -> PARCIAL
+  [sensibilidad] lectura por variante: (a) DIFFMIN 1e-7 -> MEZCLA NO PRINCIPAL; (b) WENO, h_tvd 1 m -> NO EVALUABLE  => MEZCLA NO PRINCIPAL
+  LECTURA 2002-10: MEZCLA NO PRINCIPAL
+(c) correntimetro, estacion 1, diciembre (tabla 4.20; informativo, regla de la fase II):
+  base (dos2002/m0002): sup 7.4, 5 m 3.0, 10 m 4.9 cm/s; r = 0.47, 0.18, 0.29 -> CONTRADICE
+  (a) DIFFMIN 1e-7: sup 7.3, 5 m 2.8, 10 m 5.1 cm/s; r = 0.46, 0.17, 0.30 -> CONTRADICE
+  (c) DIFFMIN 1e-7, QFAC 4: sup 9.4, 5 m 3.1, 10 m 7.9 cm/s; r = 0.59, 0.19, 0.46 -> CONTRADICE
+  ref. (c): QFAC 4, mezcla de base (inversa2002/m0001): sup 9.6, 5 m 3.2, 10 m 7.9 cm/s; r = 0.60, 0.20, 0.46 -> CONTRADICE
+TEXTO FIJADO (MEZCLA NO PRINCIPAL): Ni con difusividad y viscosidad minimas x0,1 ni con transporte WENO aparece la estratificacion: la mezcla del modelo no es la causa principal; quedan el inventario de agua dulce o el contorno.
