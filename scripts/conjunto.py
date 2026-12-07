@@ -286,6 +286,12 @@ if __name__ == "__main__":
         filas = [dict(BASE, miembro=str(k), extra={**d2, **e}) for k, (_, e) in enumerate(casos)]
         for k, (nom, _) in enumerate(casos): print(f"m{k:04d}: {nom}")
         generar(3, filas=filas)
+    elif accion == "turbulencia2002":   # 7-dic (docs/protocolo_turbulencia2002.md): dos2002/m0002 con (d) techo del cierre GLS x0,1 (DIFFMAX 1e-3) y (e) sin cierre: viscosidad 1e-3 y difusividad 1e-6 constantes (itur 0). CONJ_DIR=runs/turbulencia2002 y las mismas CONJ_* que dos2002
+        d2 = {"MAREA": "eot20", "CALOR": "1", "SST": "oisst", "ANIO": "2002", "MES0": "9", "SST_CSV": "datos/forzamiento/sst/oisst_habana_2002.csv", "VEL3D": "1", "LEVSRC": "sup", "DRENAJES": "1", "LLUVIA": "1"}
+        casos = [("(d) techo de viscosidad y difusividad x0,1 (DIFFMAX 1e-3)", {"DIFFMAX": "1e-3"}), ("(e) sin cierre turbulento: viscosidad 1e-3, difusividad 1e-6 (itur 0)", {"ITUR": "0", "DFV0": "1.e-3", "DFH0": "1.e-6"})]
+        filas = [dict(BASE, miembro=str(k), extra={**d2, **e}) for k, (_, e) in enumerate(casos)]
+        for k, (nom, _) in enumerate(casos): print(f"m{k:04d}: {nom}")
+        generar(2, filas=filas)
     elif accion == "paso2_2016":   # 26-nov (docs/protocolo_inversa2002.md, paso 2; solo si la lectura de diciembre es APORTES o APORTES Y MEZCLA): miembro central 2016 sin calor, como los 704, con QFAC del entorno (CONJ_QFAC). CONJ_DIR=runs/paso2_2016 CONJ_DIAS=120 CONJ_SEG=20 CONJ_ESCRIBAS=6 CONJ_HORAS=12 CONJ_MARGEN=3 CONJ_QFAC=<Q(S11)/2,141> python scripts/conjunto.py paso2_2016
         q = os.environ["CONJ_QFAC"]; print(f"m0000: miembro central 2016, caudal x{q}, sin calor"); generar(1, filas=[dict(BASE, miembro="0", extra={"MAREA": "eot20", "QFAC": q})])
     elif accion == "deltast":   # 19-nov (protocolo_analisis_x.md, 1): repite m0001 de robustez_largo (calor, borde a 28 C, viento real) con T y flujos guardados para el diagrama dS-dT. 133 h-nucleo medidas. CONJ_DIR=runs/borde28 CONJ_DIAS=365 CONJ_SEG=10 CONJ_HORAS=12 CONJ_MARGEN=3 CONJ_ESCRIBAS=4 python scripts/conjunto.py deltast

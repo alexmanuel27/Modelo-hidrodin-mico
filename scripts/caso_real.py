@@ -56,6 +56,8 @@ DRENAJES = int(os.environ.get("DRENAJES", 0))   # 22-nov (docs/protocolo_2002.md
 LLUVIA = int(os.environ.get("LLUVIA", 0))       # 22-nov: 1 = anade a cada fuente la escorrentia C*I*A con la lluvia horaria de ERA5 (sflux_prc)
 CALOR, TURB = int(os.environ.get("CALOR", 0)), os.environ.get("TURB", "KL")
 DIFFMIN = float(os.environ.get("DIFFMIN", 1e-6))
+DIFFMAX = float(os.environ.get("DIFFMAX", 1e-2))   # 7-dic (protocolo_turbulencia2002.md): techo de viscosidad y difusividad del cierre GLS
+ITUR, DFV0, DFH0 = os.environ.get("ITUR", "3"), os.environ.get("DFV0"), os.environ.get("DFH0")   # ITUR 0: viscosidad DFV0 y difusividad DFH0 constantes, sin cierre ni limites
 SST = os.environ.get("SST", "")
 ITR_MET, H_TVD = os.environ.get("ITR_MET", "3"), os.environ.get("H_TVD")   # 3-dic (protocolo_mezcla2002.md): 4 = WENO horizontal; H_TVD = profundidad minima para TVD/WENO (SCHISM 5 m; por debajo, upwind)
 EPS_TVD = os.environ.get("EPS_TVD")   # tolerancia del TVD vertical implicito (eps1_tvd_imp; SCHISM 1.e-4). Comprobacion del 12-nov: 1.e-9
@@ -201,7 +203,7 @@ def main():
         escribir_gr3(RUN / "albedo.gr3", x, y, np.full(n, 0.06), tri, "albedo.gr3")
         escribir_gr3(RUN / "watertype.gr3", x, y, np.full(n, 7.0), tri, "watertype.gr3 (Jerlov 7)")
     escribir_gr3(RUN / "windfactor.gr3", x, y, fv, tri, "windfactor: 0 junto al borde abierto")
-    for nombre, v in (("diffmin.gr3", DIFFMIN), ("diffmax.gr3", 1e-2)):
+    for nombre, v in (("diffmin.gr3", DIFFMIN), ("diffmax.gr3", DIFFMAX)):
         escribir_gr3(RUN / nombre, x, y, np.full(n, v), tri, nombre)
     # convergencia de meridianos UTM (grados) para girar el viento de geografico a la malla
     conv = np.degrees(np.arctan(np.tan(np.radians(lon + 81)) * np.sin(np.radians(lat))))
@@ -294,7 +296,7 @@ def main():
                            start_hour=0, utc_start=0, if_source=RIOS, dramp_ss=2, ics=1, ihot=0, ncor=NCOR, coricoef=0,
                            slam0=round(float(lon.mean()), 4), sfea0=round(float(lat.mean()), 4),
                            nchi=0, ic_elev=0, nadv=0, nws=NWS, wtiminc=DT, ishapiro=1, drampwind=1, iwindoff=ESPONJA,
-                           ihconsv=CALOR, itur=3, mid=f"'{TURB}'", itr_met=int(ITR_MET), **({"h_tvd": H_TVD} if H_TVD else {}), level_age=-999, **({"lev_tr_source(1)": {"sup": NV, "col": 0}[LEVSRC], "lev_tr_source(2)": {"sup": NV, "col": 0}[LEVSRC]} if LEVSRC else {}), **({"eps1_tvd_imp": EPS_TVD} if EPS_TVD else {}), **{"flag_ic(1)": 2, "flag_ic(2)": 2}),
+                           ihconsv=CALOR, itur=int(ITUR), **({"dfv0": DFV0, "dfh0": DFH0} if ITUR == "0" else {}), mid=f"'{TURB}'", itr_met=int(ITR_MET), **({"h_tvd": H_TVD} if H_TVD else {}), level_age=-999, **({"lev_tr_source(1)": {"sup": NV, "col": 0}[LEVSRC], "lev_tr_source(2)": {"sup": NV, "col": 0}[LEVSRC]} if LEVSRC else {}), **({"eps1_tvd_imp": EPS_TVD} if EPS_TVD else {}), **{"flag_ic(1)": 2, "flag_ic(2)": 2}),
                "SCHOUT": {"nhot": 0, "iout_sta": 0, "iof_hydro(1)": 1, "iof_hydro(14)": 1,
                           "iof_hydro(16)": 1, "iof_hydro(19)": RIOS, "iof_hydro(25)": VEL3D, "iof_hydro(26)": VEL3D, "iof_age(1)": 1,
                           **{f"iof_gen({k + 1})": 1 for k in range(NGEN)},
