@@ -1,0 +1,26 @@
+X1b, el cierre turbulento en el caso de 2002 (docs/protocolo_turbulencia2002.md). Base: rios + drenes + escorrentia ERA5, rios en capa superior, calor.
+--- 2002-12 (DECIDE); observado S11 31.25
+  [principal] base (dos2002/m0002): S11 34.23 (cr 34.31, ba 34.14); cierre +0.277 -> parcial; (b) dS nodo +0.99, 300 m +0.89 -> CONTRADICE
+  [principal] (d) techo x0,1 (DIFFMAX 1e-3): S11 34.19 (cr 34.18, ba 34.21); cierre +0.286 -> parcial; (b) dS nodo +1.05, 300 m +0.95 -> CONTRADICE
+  [principal] (e) sin cierre (dfv 1e-3, dfh 1e-6): S11 32.67 (cr 32.74, ba 32.60); cierre +0.655 -> explica; (b) dS nodo +1.55, 300 m +1.57 -> CONTRADICE
+  [principal] (e) cota sin cierre -> MEZCLA NO PRINCIPAL; (d) techo x0,1 -> MEZCLA NO PRINCIPAL
+  [sensibilidad] base (dos2002/m0002): S11 34.03 (cr 34.07, ba 34.00); cierre +0.324 -> parcial; (b) dS nodo +1.05, 300 m +0.93 -> CONTRADICE
+  [sensibilidad] (d) techo x0,1 (DIFFMAX 1e-3): S11 34.05 (cr 34.08, ba 34.02); cierre +0.320 -> parcial; (b) dS nodo +0.99, 300 m +0.89 -> CONTRADICE
+  [sensibilidad] (e) sin cierre (dfv 1e-3, dfh 1e-6): S11 32.78 (cr 32.88, ba 32.69); cierre +0.628 -> explica; (b) dS nodo +1.27, 300 m +1.27 -> CONTRADICE
+  [sensibilidad] (e) cota sin cierre -> MEZCLA NO PRINCIPAL; (d) techo x0,1 -> MEZCLA NO PRINCIPAL
+--- 2002-10 (informativo, misma regla); observado S11 32.85
+  [principal] base (dos2002/m0002): S11 34.30 (cr 34.30, ba 34.31); cierre +0.423 -> parcial; (b) dS nodo +1.20, 300 m +1.11 -> CONTRADICE
+  [principal] (d) techo x0,1 (DIFFMAX 1e-3): S11 34.26 (cr 34.30, ba 34.23); cierre +0.440 -> parcial; (b) dS nodo +1.24, 300 m +1.17 -> CONTRADICE
+  [principal] (e) sin cierre (dfv 1e-3, dfh 1e-6): S11 33.77 (cr 33.86, ba 33.68); cierre +0.635 -> explica; (b) dS nodo +1.28, 300 m +1.26 -> CONTRADICE
+  [principal] (e) cota sin cierre -> MEZCLA NO PRINCIPAL; (d) techo x0,1 -> MEZCLA NO PRINCIPAL
+  [sensibilidad] base (dos2002/m0002): S11 34.26 (cr 34.32, ba 34.21); cierre +0.438 -> parcial; (b) dS nodo +1.23, 300 m +1.13 -> CONTRADICE
+  [sensibilidad] (d) techo x0,1 (DIFFMAX 1e-3): S11 34.24 (cr 34.31, ba 34.18); cierre +0.447 -> parcial; (b) dS nodo +1.24, 300 m +1.15 -> CONTRADICE
+  [sensibilidad] (e) sin cierre (dfv 1e-3, dfh 1e-6): S11 33.78 (cr 33.88, ba 33.68); cierre +0.629 -> explica; (b) dS nodo +1.26, 300 m +1.24 -> CONTRADICE
+  [sensibilidad] (e) cota sin cierre -> MEZCLA NO PRINCIPAL; (d) techo x0,1 -> MEZCLA NO PRINCIPAL
+(c) correntimetro, estacion 1, diciembre (tabla 4.20; informativo, regla de la fase II):
+  base (dos2002/m0002): sup 7.4, 5 m 3.0, 10 m 4.9 cm/s; r = 0.47, 0.18, 0.29 -> CONTRADICE
+  (d) techo x0,1 (DIFFMAX 1e-3): sup 10.7, 5 m 4.2, 10 m 6.5 cm/s; r = 0.67, 0.26, 0.38 -> PARCIAL
+  (e) sin cierre (dfv 1e-3, dfh 1e-6): sup 9.5, 5 m 4.4, 10 m 5.8 cm/s; r = 0.60, 0.27, 0.34 -> PARCIAL
+LECTURA 2002-12: (e) MEZCLA NO PRINCIPAL; (d) MEZCLA NO PRINCIPAL
+TEXTO FIJADO (e): Ni quitando casi toda la mezcla turbulenta de sal aparece la estratificacion: la mezcla turbulenta no es la causa principal; quedan el agua dulce que falta, el contorno o la difusion numerica vertical.
+TEXTO FIJADO (d): Recortar el techo del cierre a la decima parte no hace aparecer la estratificacion.

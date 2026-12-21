@@ -236,6 +236,24 @@ Exploratoria y declarada como tal. Ríos y drenes del caso m0002 de 2002 escalad
 - Informativo: octubre APORTES Y MEZCLA (S11 llega a 32,85 con 17,9 m³/s, ×8,3 de la tabla 4.8; ΔS ahí 2,33, por debajo de 2,7). La corriente del canal casi no responde al caudal (a 5 m sigue en 1/5 de la observada). Edad 7,66 / 4,29 / 3,02 / 2,57 d, ninguna estacionaria: **no usar**.
 - Descriptivo, no lectura: ΔS crece cada vez menos por duplicación (+1,03, +0,63, +0,36); con 30 m³/s la estratificación sigue en 3,0, por debajo del mínimo observado.
 
+### Mezcla vertical en 2002: X1 y X1b (7 y 21-dic; `resultados/mezcla2002.txt`, `resultados/turbulencia2002.txt`)
+
+Exploratorias y declaradas como tales; base `dos2002/m0002` (4,71 m³/s, ríos en superficie, calor). Diciembre, 10–20-dic; obs. S11 31,25 y ΔS 3,7–5,5; umbral de contradicción 1,85.
+
+| Caso | S11 dic | ΔS nodo dic | Lectura |
+|---|---|---|---|
+| Base | 34,23 | 0,99 | — |
+| (a) DIFFMIN 1e-7 (suelo ×0,1) | 34,24 | 1,06 | MEZCLA NO PRINCIPAL |
+| (b) WENO, h_tvd 1 m | — | — | NO EVALUABLE (coste) |
+| (c) (a) + QFAC 4 | 32,45 | 2,65 | igual que la inversa QFAC 4 |
+| (d) DIFFMAX 1e-3 (techo GLS ×0,1) | 34,19 | 1,05 | MEZCLA NO PRINCIPAL |
+| (e) sin cierre: dfv 1e-3, dfh 1e-6 constantes | 32,67 | 1,55 | MEZCLA NO PRINCIPAL |
+
+- Ventana de sensibilidad (2–31-dic): mismas lecturas.
+- Frase fijada (e): «Ni quitando casi toda la mezcla turbulenta de sal aparece la estratificación: la mezcla turbulenta no es la causa principal; quedan el agua dulce que falta, el contorno o la difusión numérica vertical». Frase fijada (d): «Recortar el techo del cierre a la décima parte no hace aparecer la estratificación».
+- Informativo, no lectura: (e) baja S11 casi como la inversa con QFAC 4 (32,67 frente a 32,44) pero sin estratificar: se endulza toda la columna. (e) no tiene mezcla convectiva y no se evaluó la temperatura: es una cota, no un modelo realista. Correntímetro est. 1 (sup / 5 m / 10 m, cm/s; obs 15,9 / 16,3 / 17,1): base 7,4 / 3,0 / 4,9; (d) 10,7 / 4,2 / 6,5; (e) 9,5 / 4,4 / 5,8.
+- No probado: otros cierres o funciones de estabilidad, la resolución vertical (16 niveles sigma) y la difusión numérica vertical (TVD implícito igual en todas).
+
 ### Comprobaciones del 3-dic (revisión V4)
 
 - **Tabla 4.19, diciembre de 2002, superficie:** creciente 32,2 ± 1,0; bajamar 30,3 ± 3,5 (DE entre estaciones). La media 31,25 y la banda de la Fig. S1 (±2,25 = media de las dos DE) salen de ahí. Con fases por separado: QFAC 2 (S11 33,16) cae dentro en bajamar (33,04) y fuera en creciente (33,27 > 33,2); QFAC 4 (32,44) y QFAC 8 (31,84) caen dentro en las dos fases; QFAC 1 (34,23) fuera en las dos. Con la banda de la figura (29,0–33,5), las tres dentro. La DE de bajamar (3,5) es grande: «dentro de ±1 DE» es un criterio flojo.
