@@ -251,7 +251,7 @@ Exploratorias y declaradas como tales; base `dos2002/m0002` (4,71 m³/s, ríos e
 
 - Ventana de sensibilidad (2–31-dic): mismas lecturas.
 - Frase fijada (e): «Ni quitando casi toda la mezcla turbulenta de sal aparece la estratificación: la mezcla turbulenta no es la causa principal; quedan el agua dulce que falta, el contorno o la difusión numérica vertical». Frase fijada (d): «Recortar el techo del cierre a la décima parte no hace aparecer la estratificación».
-- Informativo, no lectura: (e) baja S11 casi como la inversa con QFAC 4 (32,67 frente a 32,44) pero sin estratificar: se endulza toda la columna. (e) no tiene mezcla convectiva y no se evaluó la temperatura: es una cota, no un modelo realista. Correntímetro est. 1 (sup / 5 m / 10 m, cm/s; obs 15,9 / 16,3 / 17,1): base 7,4 / 3,0 / 4,9; (d) 10,7 / 4,2 / 6,5; (e) 9,5 / 4,4 / 5,8.
+- Informativo, no lectura: (e) baja S11 casi como la inversa con QFAC 4 (32,67 frente a 32,44) pero sin estratificar: se endulza toda la columna. Medido el 21-dic (media de las 11 estaciones y del tiempo, 10–20-dic; niveles sup / 5 m / 10 m / medio / fondo): base 34,22 / 35,24 / 35,67 / 34,98 / 35,30; (e) 32,74 / 34,64 / 34,84 / 34,10 / 34,26, o sea el fondo 1,0 más dulce; QFAC 4 32,61 / 34,96 / 35,81 / 34,29 / 35,16, el fondo casi igual que la base. (e) no tiene mezcla convectiva y no se evaluó la temperatura: es una cota, no un modelo realista. Correntímetro est. 1 (sup / 5 m / 10 m, cm/s; obs 15,9 / 16,3 / 17,1): base 7,4 / 3,0 / 4,9; (d) 10,7 / 4,2 / 6,5; (e) 9,5 / 4,4 / 5,8.
 - No probado: otros cierres o funciones de estabilidad, la resolución vertical (16 niveles sigma) y la difusión numérica vertical (TVD implícito igual en todas).
 
 ### Comprobaciones del 3-dic (revisión V4)

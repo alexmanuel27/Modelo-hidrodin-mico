@@ -1,0 +1,46 @@
+{
+  "title": "Havana Bay SCHISM ensemble: per-member summaries of the 704-member Sobol ensemble and 64 heat-flux members",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Rivera-Rivera, Alex M.",
+      "affiliation": "Université Libre de Bruxelles; CUJAE; University of Havana"
+    },
+    {
+      "name": "Martinez-Ortiz, Daniela",
+      "affiliation": "University of Havana; Université Libre de Bruxelles"
+    },
+    {
+      "name": "Altshuler, Ernesto",
+      "affiliation": "University of Havana"
+    },
+    {
+      "name": "Campo, Alexandre",
+      "affiliation": "Université libre de Bruxelles"
+    },
+    {
+      "name": "Nicolis, Stamatios C.",
+      "affiliation": "Université libre de Bruxelles"
+    }
+  ],
+  "description": "Per-member summaries (water age by zone, time series, end-of-run age fields) of a 704-member Saltelli/Sobol ensemble of a 3D SCHISM model of Havana Bay, Cuba, built from public data only. The nine sampled inputs are the chart survey (1879 or 1887), the dredging state, the chart error realisation, the vertical datum offset, the bottom drag coefficient, the wind speed factor, the wind direction rotation, the tidal amplitude factor and the river discharge factor. Also 64 members rerun with the air-sea heat flux. Includes the ensemble design and a SHA-256 manifest. Code and configuration are in the linked repository.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Havana Bay",
+    "SCHISM",
+    "water age",
+    "ensemble modelling",
+    "Sobol sensitivity",
+    "estuarine circulation",
+    "public data"
+  ],
+  "access_right": "open",
+  "version": "1.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/alexmanuel27/Modelo-hidrodin-mico",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}

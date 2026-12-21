@@ -23,7 +23,7 @@ INCLUIR=(
   resultados docs/figuras
 )
 # resumenes pequenos (con las extracciones en estaciones de JICA, que son salida del modelo); los del conjunto van a Zenodo
-PEQ=(mecanismo robustez robustez_largo base_eps borde28 trazadores salinidad termico anios dos2002 inversa2002)
+PEQ=(mecanismo robustez robustez_largo base_eps borde28 trazadores salinidad termico anios dos2002 inversa2002 mezcla2002 turbulencia2002)
 GRANDES=(conjunto conjunto_calor)
 rm -rf "$DEST"; mkdir -p "$DEST"
 for p in "${INCLUIR[@]}"; do [ -e "$p" ] || { echo "!! falta $p"; exit 1; }; done
@@ -51,6 +51,9 @@ if [ "${ZENODO:-0}" = 1 ]; then   # resumenes grandes, aparte (Zenodo, con DOI p
     ls runs/$d/m[0-9][0-9][0-9][0-9]/resumen.json >/dev/null || { echo "!! faltan resumenes de $d"; exit 1; }
     tar -cf "$Z/resumenes_$d.tar" runs/$d/m[0-9][0-9][0-9][0-9]/resumen.json runs/$d/m[0-9][0-9][0-9][0-9]/resumen.npz
   done
-  cp datos/conjunto/diseno.csv "$Z/"; (cd "$Z" && shasum -a 256 * > SHA256SUMS)
+  { printf 'archivo\tbytes\tsha256\n'; for d in "${GRANDES[@]}"; do for f in runs/$d/m[0-9][0-9][0-9][0-9]/resumen.{json,npz}; do
+      printf '%s\t%s\t%s\n' "$f" "$(wc -c < "$f" | tr -d ' ')" "$(shasum -a 256 "$f" | cut -d' ' -f1)"; done; done; } > "$Z/MANIFEST.tsv"
+  cp datos/conjunto/diseno.csv publicacion/zenodo/README.md publicacion/zenodo/metadata.json "$Z/"
+  (cd "$Z" && shasum -a 256 resumenes_*.tar diseno.csv MANIFEST.tsv README.md > SHA256SUMS)
   echo "zenodo: $Z ($(du -sh "$Z" | cut -f1))"
 fi
