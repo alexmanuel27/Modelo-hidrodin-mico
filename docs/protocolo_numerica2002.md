@@ -59,9 +59,10 @@ Misma extracción, estaciones, fases y ventanas que `protocolo_2002.md`. **Decid
 ## 6. Pasos
 
 1. ~~Mac: prueba de 5 días~~ (sustituida, ver Registro). Mac: arranque corto de cada caso, solo para comprobar que la configuración es válida.
-2. Mac: generar `numerica2002` (N1–N4) y `frontera2016`; rsync a lemaitre4 y lanzar.
-3. Al terminar: rsync de vuelta y `python scripts/numerica2002.py`. Si toca, N5 con `conjunto.py numerica2002_n5`.
+2. Mac: generar `numerica2002` (N1–N4 y reservas) y `frontera2016`; `bash cluster/numerica2002.sh lanzar`.
+3. Al terminar: `bash cluster/numerica2002.sh recoger`. Si toca, `bash cluster/numerica2002.sh n5 <ajuste>`.
 
 ## Registro
 - 2026-12-26 — Protocolo, `scripts/numerica2002.py`, acciones `numerica2002`, `numerica2002_n5`, `numerica2002_coste` y `frontera2016` de `conjunto.py` y variables `QFAC_RIOS`, `QFAC_DREN`, `SHAPIRO0` y `FRONTERA` de `caso_real.py`, commiteados antes de generar ninguna corrida.
 - 2026-12-26 (2) — **Cambio de procedimiento, sin tocar reglas ni lecturas y sin ningún resultado visto.** La prueba de coste de 5 días en el Mac se empezó y se paró: el Mac iba a 0,35 pasos/s (memoria saturada) y habría tardado toda la noche; solo llegó a completar unas horas simuladas de la base. El límite de 5 veces la base se aplica directamente en el cluster y de forma automática: cada tramo de 10 días de N1 se corta a los 10 665 s (5 × 213,3 s por día simulado de la base). Si se corta, N1 queda NO EVALUABLE por coste y arranca sola la reserva **N1b** (`H_TVD=2`, m0005), con el mismo límite. Igual con **N3b** (`SHAPIRO0=0.25`, m0007) si N3 se para. Las reservas no corren si no hacen falta. Las cuatro extracciones se hacen solas al terminar cada corrida (`despues.sh`).
+- 2026-12-26 (3) — **Generadas, sin lanzar** (falta el acceso a lemaitre4, que pide la contraseña de la clave de Alex). `runs/numerica2002` m0000–m0003, m0005 y m0007, y `runs/frontera2016` m0000–m0003. Comprobado: cada `param.nml` difiere de `dos2002/m0002` solo en lo suyo (`h_tvd` 1 o 2; `shapiro0` 0,1 o 0,25; `lev_tr_source` 32 en N2, que es la capa superior con 32 niveles; N4, ninguno); N4 da 1,193 m³/s de ríos y 2,475 de drenes, 4,74 m³/s de media con la escorrentía (base, 4,71). Los de frontera difieren de los originales solo en `inu_uv` y en formato. En el Mac, N2, N3, N4 y la frontera arrancan sin error (decenas de pasos; no se miró ningún resultado). La lógica de corte y reservas se probó con SCHISM simulado.
