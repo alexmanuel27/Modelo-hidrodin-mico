@@ -169,6 +169,7 @@ case "$SLURM_CLUSTER_NAME" in
 esac
 cd $(printf "m%04d" $SLURM_ARRAY_TASK_ID)
 [ -f HECHO ] && {{ echo "ya hecho"; exit 0; }}
+LIMITE=""; [ -f antes.sh ] && source antes.sh   # 26-dic: condiciones propias del miembro (numerica2002)
 DT={caso_dt()}; TOTAL={DIAS}; SEG={SEG}; PASOS_SEG=$(( SEG * 86400 / ${{DT%.*}} ))
 # reanudar: combinar el hotstart por rango que dejo el tramo anterior (outputs/hotstart_000000_<paso>.nc)
 IT=$(ls outputs/hotstart_000000_*.nc 2>/dev/null | sed 's/.*_\\([0-9]*\\)\\.nc/\\1/' | sort -n | tail -1 || true)
@@ -183,7 +184,7 @@ sed -i -E "s/^( *rnday *=).*/\\1 $FIN/; s/^( *ihot *=).*/\\1 $IHOT/; s/^( *nhot 
 echo "tramo: dias $HECHOS -> $FIN de $TOTAL (ihot=$IHOT)"
 mv outputs/mirror.out outputs/mirror_hasta_$HECHOS.out 2>/dev/null || true   # el "Run completed" debe ser de este tramo
 START=$(date +%s)
-srun {BIN} {ESCRIBAS} > outputs/pantalla_$FIN.log 2>&1 || true
+$LIMITE srun {BIN} {ESCRIBAS} > outputs/pantalla_$FIN.log 2>&1 || true
 grep -q "Run completed successfully" outputs/mirror.out && OK=si || OK=no
 T=$(( $(date +%s) - START ))
 echo "$SLURM_ARRAY_TASK_ID $SLURM_CLUSTER_NAME tramo=$HECHOS-$FIN segundos=$T completo=$OK" >> ../coste.txt
@@ -197,6 +198,7 @@ P=no
 if [ {POSPROCESO} = 1 ]; then
 module load netcdf4-python/1.7.1.post2-foss-2024a >/dev/null 2>&1 || true
 python ../../../scripts/posproceso.py . ../../../datos/conjunto/posproceso_malla.npz > posproceso.log 2>&1 && P=si
+[ $P = si ] && [ -f despues.sh ] && source despues.sh
 case " {' '.join(map(str, GUARDAR))} " in *" $SLURM_ARRAY_TASK_ID "*) ;; *) [ $P = si ] && rm -f outputs/*.nc ;; esac
 else P=omitido; fi
 echo "$SLURM_ARRAY_TASK_ID posproceso=$P" >> ../coste.txt; touch HECHO
@@ -292,15 +294,23 @@ if __name__ == "__main__":
         filas = [dict(BASE, miembro=str(k), extra={**d2, **e}) for k, (_, e) in enumerate(casos)]
         for k, (nom, _) in enumerate(casos): print(f"m{k:04d}: {nom}")
         generar(2, filas=filas)
-    elif accion in ("numerica2002", "numerica2002_n5", "numerica2002_coste"):   # 26-dic (docs/protocolo_numerica2002.md): dos2002/m0002 con N1 H_TVD, N2 32 niveles, N3 Shapiro, N4 reparto GEF-PNUD; _n5: N4 + el ajuste de CONJ_N5 (N1, N2 o N3); _coste: base y N1 5 d. CONJ_DIR=runs/numerica2002 CONJ_DIAS=122 CONJ_SEG=10 CONJ_ESCRIBAS=6 CONJ_HORAS=12 CONJ_MARGEN=4 CONJ_GUARDAR=0,1,2,3,4
+    elif accion in ("numerica2002", "numerica2002_n5"):   # 26-dic (docs/protocolo_numerica2002.md): dos2002/m0002 con N1 H_TVD, N2 32 niveles, N3 Shapiro, N4 reparto GEF-PNUD; _n5: N4 + el ajuste de CONJ_N5 (N1, N2 o N3). CONJ_DIR=runs/numerica2002 CONJ_DIAS=122 CONJ_SEG=10 CONJ_ESCRIBAS=6 CONJ_HORAS=12 CONJ_MARGEN=4 CONJ_GUARDAR=0,1,2,3,4,5,7 (5 y 7: reservas de N1 y N3; con 5 carriles van detras de m0000 y m0002)
         d2 = {"MAREA": "eot20", "CALOR": "1", "SST": "oisst", "ANIO": "2002", "MES0": "9", "SST_CSV": "datos/forzamiento/sst/oisst_habana_2002.csv", "VEL3D": "1", "LEVSRC": "sup", "DRENAJES": "1", "LLUVIA": "1"}
-        aj = {"N1": {"ITR_MET": "3", "H_TVD": os.environ.get("CONJ_H_TVD", "1.")}, "N2": {"NIVELES": "32"}, "N3": {"SHAPIRO0": os.environ.get("CONJ_SHAPIRO0", "0.1")}, "N4": {"QFAC_RIOS": "0.557", "QFAC_DREN": "1.651"}}
-        if accion == "numerica2002": casos = [(k, n, e) for k, (n, e) in enumerate(aj.items())]
-        elif accion == "numerica2002_n5": casos = [(4, "N4 + " + os.environ["CONJ_N5"], {**aj["N4"], **aj[os.environ["CONJ_N5"]]})]
-        else: casos = [(0, "base", {}), (1, "N1 h_tvd 1", {"H_TVD": "1."}), (2, "N1 h_tvd 2", {"H_TVD": "2."}), (3, "N3", aj["N3"])]
+        aj = {"N1": {"ITR_MET": "3", "H_TVD": "1."}, "N2": {"NIVELES": "32"}, "N3": {"SHAPIRO0": "0.1"}, "N1b": {"ITR_MET": "3", "H_TVD": "2."}, "N3b": {"SHAPIRO0": "0.25"}, "N4": {"QFAC_RIOS": "0.557", "QFAC_DREN": "1.651"}}
+        if accion == "numerica2002": casos = [(k, n, aj[n]) for k, n in ((0, "N1"), (1, "N2"), (2, "N3"), (3, "N4"), (5, "N1b"), (7, "N3b"))]
+        else: casos = [(4, "N4 + " + os.environ["CONJ_N5"], {**aj["N4"], **aj[os.environ["CONJ_N5"]]})]
         filas = [dict(BASE, miembro=str(k), extra={**d2, **e}) for k, _, e in casos]
         for k, nom, e in casos: print(f"m{k:04d}: {nom} {e}")
         generar(4, filas=filas)
+        LIM = int(5 * 213.3 * SEG)   # s por tramo: 5 veces la base (dos2002/m0002: 26 026 s de calculo en 122 d)
+        for k, _, _ in casos:
+            d = RUNS / f"m{k:04d}"; a = ""
+            if k in (0, 5): a = f'LIMITE="timeout -k 60 {LIM}"\nT=$(sed -n "s/^{k} .*segundos=\\([0-9]*\\) completo=no/\\1/p" ../coste.txt 2>/dev/null | tail -1 || true)\n[ -n "$T" ] && {{ [ "$T" -ge {LIM} ] && echo "coste: un tramo de {SEG} d pasa de 5 veces la base ($T s)" > NO_EVALUABLE || echo "la corrida se para" > NO_EVALUABLE; exit 1; }}\n'
+            if k == 2: a = '[ -f ../coste.txt ] && grep -q "^2 .*completo=no" ../coste.txt && { echo "la corrida se para" > NO_EVALUABLE; exit 1; }\n'
+            if k == 5: a = '[ -f ../m0000/HECHO ] && { touch NO_HIZO_FALTA HECHO; exit 0; }\ngrep -q ^coste ../m0000/NO_EVALUABLE 2>/dev/null || { echo "espera a N1"; exit 1; }\n' + a
+            if k == 7: a = '[ -f ../m0002/HECHO ] && { touch NO_HIZO_FALTA HECHO; exit 0; }\n[ -f ../m0002/NO_EVALUABLE ] || { echo "espera a N3"; exit 1; }\n'
+            if a: (d / "antes.sh").write_text(a + "true\n")   # correr_array.sh va con set -e
+            (d / "despues.sh").write_text("N=$(basename $PWD); (cd ../../.. && for v in '31 42 oct' '28 45 oct_s' '100 111 dic' '92 122 dic_s'; do set -- $v; python scripts/jica_extrae_estaciones.py " + str(RUNS.relative_to(RAIZ)) + "/$N $1 $2 jica_2002_$3.npz; done) > extraccion.log 2>&1 || echo \"extraccion con fallos: mira extraccion.log\"\n")
     elif accion == "frontera2016":   # 26-dic (docs/protocolo_numerica2002.md, 5): miembros 23 y 46 del bloque A, sin y con calor, con relajacion de la velocidad en el borde. CONJ_DIR=runs/frontera2016 CONJ_DIAS=120 CONJ_SEG=20 CONJ_HORAS=12 CONJ_MARGEN=3
         D = {int(f["miembro"]): f for f in lee()}; calor = {"CALOR": "1", "SST": "oisst"}
         casos = [(23, {}), (23, calor), (46, {}), (46, calor)]

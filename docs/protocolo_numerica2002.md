@@ -58,9 +58,10 @@ Misma extracción, estaciones, fases y ventanas que `protocolo_2002.md`. **Decid
 
 ## 6. Pasos
 
-1. Mac: prueba de 5 días de la base, N1 y N3, y prueba corta de la relajación del borde. Se anota en el Registro.
+1. ~~Mac: prueba de 5 días~~ (sustituida, ver Registro). Mac: arranque corto de cada caso, solo para comprobar que la configuración es válida.
 2. Mac: generar `numerica2002` (N1–N4) y `frontera2016`; rsync a lemaitre4 y lanzar.
-3. Al terminar: las cuatro extracciones de `protocolo_2002.md`, rsync de vuelta y `python scripts/numerica2002.py`. Si toca, N5 con `conjunto.py numerica2002_n5`.
+3. Al terminar: rsync de vuelta y `python scripts/numerica2002.py`. Si toca, N5 con `conjunto.py numerica2002_n5`.
 
 ## Registro
 - 2026-12-26 — Protocolo, `scripts/numerica2002.py`, acciones `numerica2002`, `numerica2002_n5`, `numerica2002_coste` y `frontera2016` de `conjunto.py` y variables `QFAC_RIOS`, `QFAC_DREN`, `SHAPIRO0` y `FRONTERA` de `caso_real.py`, commiteados antes de generar ninguna corrida.
+- 2026-12-26 (2) — **Cambio de procedimiento, sin tocar reglas ni lecturas y sin ningún resultado visto.** La prueba de coste de 5 días en el Mac se empezó y se paró: el Mac iba a 0,35 pasos/s (memoria saturada) y habría tardado toda la noche; solo llegó a completar unas horas simuladas de la base. El límite de 5 veces la base se aplica directamente en el cluster y de forma automática: cada tramo de 10 días de N1 se corta a los 10 665 s (5 × 213,3 s por día simulado de la base). Si se corta, N1 queda NO EVALUABLE por coste y arranca sola la reserva **N1b** (`H_TVD=2`, m0005), con el mismo límite. Igual con **N3b** (`SHAPIRO0=0.25`, m0007) si N3 se para. Las reservas no corren si no hacen falta. Las cuatro extracciones se hacen solas al terminar cada corrida (`despues.sh`).

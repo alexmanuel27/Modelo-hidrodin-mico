@@ -9,7 +9,7 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "scripts"))
 R = RAIZ / "runs"
-CASOS = [("base", R / "dos2002" / "m0002")] + [(f"N{k + 1}", R / "numerica2002" / f"m{k:04d}") for k in range(5)]
+CASOS = [("base", R / "dos2002" / "m0002")] + [(n, R / "numerica2002" / f"m{k:04d}") for n, k in (("N1", 0), ("N1b", 5), ("N2", 1), ("N3", 2), ("N3b", 7), ("N4", 3), ("N5", 4))]   # N1b: h_tvd 2; N3b: Shapiro 0,25 (reservas)
 FRONT = [(23, 0), (46, 2)]                        # miembro del bloque A, carpeta sin calor en runs/frontera2016 (con calor: +1)
 OBS_PATRON, MARGEN_N5, TOL_EDAD, N_TAREAS = 3.5, 0.5, 0.5, 10
 
@@ -21,8 +21,8 @@ def lectura(ds):
 
 def elige_n5(ds):
     """ds: {caso: dS de diciembre principal}. N5 solo si N1 o N2 suben dS >= 0,5; se combina con el que mas suba de N1-N3."""
-    sube = {k: ds[k] - ds["base"] for k in ("N1", "N2", "N3") if np.isfinite(ds.get(k, np.nan))}
-    if max((sube.get(k, -9) for k in ("N1", "N2"))) < MARGEN_N5 - 1e-9: return None
+    sube = {k: ds[k] - ds["base"] for k in ("N1", "N1b", "N2", "N3", "N3b") if np.isfinite(ds.get(k, np.nan))}
+    if max((sube.get(k, -9) for k in ("N1", "N1b", "N2"))) < MARGEN_N5 - 1e-9: return None
     return max(sube, key=sube.get)
 
 
@@ -53,6 +53,7 @@ def main():
     med = float(np.nanmedian([(float(f["S_creciente_nodo"]) + float(f["S_bajamar_nodo"])) / 2 for f in P]))
     L, filas, dsp = ["N1-N5 (docs/protocolo_numerica2002.md). Exploratorio. Base dos2002/m0002; decide 10-20 dic."], [], {}
     for nom, r in CASOS:
+        if nom.endswith("b") and not (r / "resumen.json").exists() and not (r / "NO_EVALUABLE").exists(): continue        # reserva sin usar
         if (r / "NO_EVALUABLE").exists():
             m = (r / "NO_EVALUABLE").read_text().strip(); L += [f"{nom}: NO EVALUABLE ({m})"]; filas += [dict(caso=nom, ventana="", lectura="NO EVALUABLE", nota=m, coste_h_nucleo=f"{coste(r):.0f}")]; continue
         for mes_k, suf, etq in (("dic", "", "dic principal"), ("dic", "_s", "dic sensibilidad"), ("oct", "", "oct informativo")):
