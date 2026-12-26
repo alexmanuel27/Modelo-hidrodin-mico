@@ -52,6 +52,10 @@ MODELOS_MAREA = {"fes": RAIZ / "datos" / "marea" / "fes2022_habana.json", "eot20
 MAREA = os.environ.get("MAREA", next((m for m, f in MODELOS_MAREA.items() if f.exists()), "m2"))
 FES = MODELOS_MAREA.get(MAREA)                   # archivo de armonicos del modelo elegido (mismo formato para los dos)
 RIOS, QFAC = int(os.environ.get("RIOS", 0)), float(os.environ.get("QFAC", 1))
+QFAC_RIOS, QFAC_DREN = float(os.environ.get("QFAC_RIOS", 1)), float(os.environ.get("QFAC_DREN", 1))   # 26-dic (protocolo_numerica2002.md, N4): factores separados de rios y drenes, ademas de QFAC; la escorrentia no se escala
+SHAPIRO0 = os.environ.get("SHAPIRO0")           # 26-dic (N3): fuerza del filtro Shapiro de la velocidad (SCHISM: 0 a 0,5; por defecto 0,5)
+FRONTERA = os.environ.get("FRONTERA", "")       # 26-dic: "relaja" = relajacion de la velocidad hacia 0 junto al borde abierto (inu_uv = 1, uv_nudge.gr3)
+RELAJA = 1.e-3                                  # 1/s en el borde, lineal hasta 0 a R_ESQ
 DRENAJES = int(os.environ.get("DRENAJES", 0))   # 22-nov (docs/protocolo_2002.md): 1 = anade los drenajes S4-S6 de la tabla 4.8 de JICA vol. V (los que caen en Atares)
 LLUVIA = int(os.environ.get("LLUVIA", 0))       # 22-nov: 1 = anade a cada fuente la escorrentia C*I*A con la lluvia horaria de ERA5 (sflux_prc)
 CALOR, TURB = int(os.environ.get("CALOR", 0)), os.environ.get("TURB", "KL")
@@ -198,6 +202,8 @@ def main():
     d_borde = np.min(np.hypot(x[:, None] - x[abierto][None], y[:, None] - y[abierto][None]), axis=1)
     cd = CD + (0.05 - CD) * np.clip(1 - d_borde / R_ESQ, 0, 1) ** 2 if ESPONJA else np.full(n, CD)   # todo el borde: 4,45 m/s en el arco (17-oct)
     escribir_gr3(RUN / "drag.gr3", x, y, cd, tri, "drag.gr3 (esponja junto al borde abierto)")
+    assert FRONTERA in ("", "relaja"), FRONTERA
+    if FRONTERA: escribir_gr3(RUN / "uv_nudge.gr3", x, y, RELAJA * np.clip(1 - d_borde / R_ESQ, 0, 1), tri, "uv_nudge (1/s): relajacion de la velocidad a 0 junto al borde abierto")
     fv = VFAC * (np.clip((d_borde - VIENTO_BORDE[0]) / (VIENTO_BORDE[1] - VIENTO_BORDE[0]), 0, 1) if ESPONJA else np.ones(n))
     if CALOR:   # flujo de calor: albedo del agua 0,06 y Jerlov tipo 7 (agua costera turbia)
         escribir_gr3(RUN / "albedo.gr3", x, y, np.full(n, 0.06), tri, "albedo.gr3")
@@ -240,7 +246,7 @@ def main():
         if DRENAJES:
             assert not TRAZ, "DRENAJES y TRAZADORES no se combinan"
             rio += drenes(xy, tri, malla.en_bahia(xy), [e for _, e, _ in rio])
-        QB = {**Q_RIOS, **{n: v[2] for n, v in DRENES.items()}}
+        QB = {**{n: q * QFAC_RIOS for n, q in Q_RIOS.items()}, **{n: v[2] * QFAC_DREN for n, v in DRENES.items()}}
         for nom, e, d in rio: print(f"{'rio' if nom in Q_RIOS else 'dren'} {nom}: elemento {e + 1}, {QB[nom] * QFAC:.3f} m3/s, a {d:.0f} m " + ("del cauce OSM" if nom in Q_RIOS else "de la posicion georreferenciada"))
         (RUN / "source_sink.in").write_text(f"{len(rio)} !fuentes\n" + "".join(f"{e + 1}\n" for _, e, _ in rio) + "\n0 !sumideros\n")
         q = " ".join(f"{QB[nom] * QFAC:.4f}" for nom, _, _ in rio)
@@ -296,7 +302,7 @@ def main():
                            start_hour=0, utc_start=0, if_source=RIOS, dramp_ss=2, ics=1, ihot=0, ncor=NCOR, coricoef=0,
                            slam0=round(float(lon.mean()), 4), sfea0=round(float(lat.mean()), 4),
                            nchi=0, ic_elev=0, nadv=0, nws=NWS, wtiminc=DT, ishapiro=1, drampwind=1, iwindoff=ESPONJA,
-                           ihconsv=CALOR, itur=int(ITUR), **({"dfv0": DFV0, "dfh0": DFH0} if ITUR == "0" else {}), mid=f"'{TURB}'", itr_met=int(ITR_MET), **({"h_tvd": H_TVD} if H_TVD else {}), level_age=-999, **({"lev_tr_source(1)": {"sup": NV, "col": 0}[LEVSRC], "lev_tr_source(2)": {"sup": NV, "col": 0}[LEVSRC]} if LEVSRC else {}), **({"eps1_tvd_imp": EPS_TVD} if EPS_TVD else {}), **{"flag_ic(1)": 2, "flag_ic(2)": 2}),
+                           ihconsv=CALOR, itur=int(ITUR), **({"dfv0": DFV0, "dfh0": DFH0} if ITUR == "0" else {}), mid=f"'{TURB}'", itr_met=int(ITR_MET), **({"h_tvd": H_TVD} if H_TVD else {}), **({"shapiro0": SHAPIRO0} if SHAPIRO0 else {}), **({"inu_uv": 1} if FRONTERA else {}), level_age=-999, **({"lev_tr_source(1)": {"sup": NV, "col": 0}[LEVSRC], "lev_tr_source(2)": {"sup": NV, "col": 0}[LEVSRC]} if LEVSRC else {}), **({"eps1_tvd_imp": EPS_TVD} if EPS_TVD else {}), **{"flag_ic(1)": 2, "flag_ic(2)": 2}),
                "SCHOUT": {"nhot": 0, "iout_sta": 0, "iof_hydro(1)": 1, "iof_hydro(14)": 1,
                           "iof_hydro(16)": 1, "iof_hydro(19)": RIOS, "iof_hydro(25)": VEL3D, "iof_hydro(26)": VEL3D, "iof_age(1)": 1,
                           **{f"iof_gen({k + 1})": 1 for k in range(NGEN)},

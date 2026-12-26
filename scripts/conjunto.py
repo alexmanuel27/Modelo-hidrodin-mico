@@ -292,6 +292,21 @@ if __name__ == "__main__":
         filas = [dict(BASE, miembro=str(k), extra={**d2, **e}) for k, (_, e) in enumerate(casos)]
         for k, (nom, _) in enumerate(casos): print(f"m{k:04d}: {nom}")
         generar(2, filas=filas)
+    elif accion in ("numerica2002", "numerica2002_n5", "numerica2002_coste"):   # 26-dic (docs/protocolo_numerica2002.md): dos2002/m0002 con N1 H_TVD, N2 32 niveles, N3 Shapiro, N4 reparto GEF-PNUD; _n5: N4 + el ajuste de CONJ_N5 (N1, N2 o N3); _coste: base y N1 5 d. CONJ_DIR=runs/numerica2002 CONJ_DIAS=122 CONJ_SEG=10 CONJ_ESCRIBAS=6 CONJ_HORAS=12 CONJ_MARGEN=4 CONJ_GUARDAR=0,1,2,3,4
+        d2 = {"MAREA": "eot20", "CALOR": "1", "SST": "oisst", "ANIO": "2002", "MES0": "9", "SST_CSV": "datos/forzamiento/sst/oisst_habana_2002.csv", "VEL3D": "1", "LEVSRC": "sup", "DRENAJES": "1", "LLUVIA": "1"}
+        aj = {"N1": {"ITR_MET": "3", "H_TVD": os.environ.get("CONJ_H_TVD", "1.")}, "N2": {"NIVELES": "32"}, "N3": {"SHAPIRO0": os.environ.get("CONJ_SHAPIRO0", "0.1")}, "N4": {"QFAC_RIOS": "0.557", "QFAC_DREN": "1.651"}}
+        if accion == "numerica2002": casos = [(k, n, e) for k, (n, e) in enumerate(aj.items())]
+        elif accion == "numerica2002_n5": casos = [(4, "N4 + " + os.environ["CONJ_N5"], {**aj["N4"], **aj[os.environ["CONJ_N5"]]})]
+        else: casos = [(0, "base", {}), (1, "N1 h_tvd 1", {"H_TVD": "1."}), (2, "N1 h_tvd 2", {"H_TVD": "2."}), (3, "N3", aj["N3"])]
+        filas = [dict(BASE, miembro=str(k), extra={**d2, **e}) for k, _, e in casos]
+        for k, nom, e in casos: print(f"m{k:04d}: {nom} {e}")
+        generar(4, filas=filas)
+    elif accion == "frontera2016":   # 26-dic (docs/protocolo_numerica2002.md, 5): miembros 23 y 46 del bloque A, sin y con calor, con relajacion de la velocidad en el borde. CONJ_DIR=runs/frontera2016 CONJ_DIAS=120 CONJ_SEG=20 CONJ_HORAS=12 CONJ_MARGEN=3
+        D = {int(f["miembro"]): f for f in lee()}; calor = {"CALOR": "1", "SST": "oisst"}
+        casos = [(23, {}), (23, calor), (46, {}), (46, calor)]
+        filas = [dict(D[m], miembro=str(k), extra={"FRONTERA": "relaja", **e}) for k, (m, e) in enumerate(casos)]
+        for k, (m, e) in enumerate(casos): print(f"m{k:04d}: miembro {m} {'con' if e else 'sin'} calor, FRONTERA=relaja")
+        generar(4, filas=filas)
     elif accion == "paso2_2016":   # 26-nov (docs/protocolo_inversa2002.md, paso 2; solo si la lectura de diciembre es APORTES o APORTES Y MEZCLA): miembro central 2016 sin calor, como los 704, con QFAC del entorno (CONJ_QFAC). CONJ_DIR=runs/paso2_2016 CONJ_DIAS=120 CONJ_SEG=20 CONJ_ESCRIBAS=6 CONJ_HORAS=12 CONJ_MARGEN=3 CONJ_QFAC=<Q(S11)/2,141> python scripts/conjunto.py paso2_2016
         q = os.environ["CONJ_QFAC"]; print(f"m0000: miembro central 2016, caudal x{q}, sin calor"); generar(1, filas=[dict(BASE, miembro="0", extra={"MAREA": "eot20", "QFAC": q})])
     elif accion == "deltast":   # 19-nov (protocolo_analisis_x.md, 1): repite m0001 de robustez_largo (calor, borde a 28 C, viento real) con T y flujos guardados para el diagrama dS-dT. 133 h-nucleo medidas. CONJ_DIR=runs/borde28 CONJ_DIAS=365 CONJ_SEG=10 CONJ_HORAS=12 CONJ_MARGEN=3 CONJ_ESCRIBAS=4 python scripts/conjunto.py deltast
