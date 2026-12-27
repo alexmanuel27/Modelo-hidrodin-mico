@@ -317,6 +317,10 @@ if __name__ == "__main__":
         filas = [dict(D[m], miembro=str(k), extra={"FRONTERA": "relaja", **e}) for k, (m, e) in enumerate(casos)]
         for k, (m, e) in enumerate(casos): print(f"m{k:04d}: miembro {m} {'con' if e else 'sin'} calor, FRONTERA=relaja")
         generar(4, filas=filas)
+    elif accion == "frontera16":   # 27-dic (docs/protocolo_frontera16.md): miembros 0-15 sin calor (m0000-m0015) y con calor (m0016-m0031), con relajacion de la velocidad en el borde. CONJ_DIR=runs/frontera16 CONJ_DIAS=120 CONJ_SEG=20 CONJ_HORAS=12 CONJ_MARGEN=3 CONJ_GUARDAR=99
+        D = {int(f["miembro"]): f for f in lee()}; calor = {"CALOR": "1", "SST": "oisst"}
+        filas = [dict(D[k % 16], miembro=str(k), extra={"FRONTERA": "relaja", **(calor if k > 15 else {})}) for k in range(32)]
+        print("m0000-m0015: miembros 0-15 sin calor; m0016-m0031: los mismos con calor; FRONTERA=relaja"); generar(6, filas=filas)
     elif accion == "paso2_2016":   # 26-nov (docs/protocolo_inversa2002.md, paso 2; solo si la lectura de diciembre es APORTES o APORTES Y MEZCLA): miembro central 2016 sin calor, como los 704, con QFAC del entorno (CONJ_QFAC). CONJ_DIR=runs/paso2_2016 CONJ_DIAS=120 CONJ_SEG=20 CONJ_ESCRIBAS=6 CONJ_HORAS=12 CONJ_MARGEN=3 CONJ_QFAC=<Q(S11)/2,141> python scripts/conjunto.py paso2_2016
         q = os.environ["CONJ_QFAC"]; print(f"m0000: miembro central 2016, caudal x{q}, sin calor"); generar(1, filas=[dict(BASE, miembro="0", extra={"MAREA": "eot20", "QFAC": q})])
     elif accion == "deltast":   # 19-nov (protocolo_analisis_x.md, 1): repite m0001 de robustez_largo (calor, borde a 28 C, viento real) con T y flujos guardados para el diagrama dS-dT. 133 h-nucleo medidas. CONJ_DIR=runs/borde28 CONJ_DIAS=365 CONJ_SEG=10 CONJ_HORAS=12 CONJ_MARGEN=3 CONJ_ESCRIBAS=4 python scripts/conjunto.py deltast
