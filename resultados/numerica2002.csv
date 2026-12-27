@@ -1,0 +1,13 @@
+caso,ventana,dS,dS_300m,S11,cierre,superficie,S_Atares,S_Guasabacoa,Guas_menos_Atares,patron,v_sup,v_5m,v_10m,lectura,Atares_menos_canal_d,C1,C4,deriva_d_d,coste_h_nucleo,nota
+base,dic principal,0.99,0.89,34.23,0.277,parcial,33.67,33.36,-0.31,no reproducido,7.4,3.0,4.9,,3.23,0,0,0.156,72,
+base,dic sensibilidad,1.05,0.93,34.03,0.324,parcial,33.38,33.12,-0.26,no reproducido,8.3,3.4,6.0,,,,,,,
+base,oct informativo,1.20,1.11,34.30,0.423,parcial,33.51,33.28,-0.23,no reproducido,11.2,3.6,7.8,,,,,,,
+N1,dic principal,0.98,0.90,34.34,0.249,no explica,33.73,33.51,-0.22,no reproducido,6.7,3.3,4.9,NO ES LA CAUSA PRINCIPAL,4.12,0,1,0.310,102,
+N1,dic sensibilidad,1.01,0.92,34.10,0.307,parcial,33.35,33.23,-0.12,no reproducido,7.5,3.8,5.7,NO ES LA CAUSA PRINCIPAL,,,,,,
+N1,oct informativo,1.20,1.13,34.37,0.396,parcial,33.40,33.31,-0.09,no reproducido,10.8,3.6,6.1,,,,,,,
+N3,dic principal,0.66,0.59,34.53,0.204,no explica,33.85,33.95,0.10,no reproducido,6.2,2.8,4.8,NO ES LA CAUSA PRINCIPAL,3.32,0,0,0.500,88,
+N3,dic sensibilidad,0.70,0.62,34.28,0.265,parcial,33.58,33.65,0.07,no reproducido,6.6,3.3,5.1,NO ES LA CAUSA PRINCIPAL,,,,,,
+N3,oct informativo,0.73,0.65,34.78,0.233,no explica,34.03,34.24,0.21,no reproducido,9.4,3.5,6.7,,,,,,,
+N4,dic principal,1.05,0.91,34.22,0.279,parcial,33.04,33.84,0.81,no reproducido,7.6,3.6,6.1,NO ES LA CAUSA PRINCIPAL,2.85,0,0,0.148,108,
+N4,dic sensibilidad,1.07,0.93,34.05,0.321,parcial,32.86,33.50,0.64,no reproducido,8.4,3.8,6.5,NO ES LA CAUSA PRINCIPAL,,,,,,
+N4,oct informativo,1.17,1.03,34.41,0.382,parcial,32.84,34.00,1.16,no reproducido,11.6,3.5,6.8,,,,,,,
