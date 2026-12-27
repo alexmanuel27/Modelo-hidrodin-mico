@@ -38,3 +38,4 @@ Edad media de la bahía, días 91–120. **Cambio por par** = aumento por el cal
 
 ## Registro
 - 2026-12-27 — Protocolo, `scripts/frontera16.py`, acción `frontera16` de `conjunto.py` y órdenes `lanzar16` y `recoger16`, commiteados antes de generar ninguna corrida.
+- 2026-12-27 (2) — Generadas las 32 corridas, sin lanzar. Comprobado contra los originales: `param.nml` difiere solo en `inu_uv` (y en un comentario en las 16 sin calor); malla, batimetría, fricción, viento, caudales, niveles y difusividad mínima, idénticos.
