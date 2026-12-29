@@ -1,0 +1,6 @@
+selection,n,landsat_C,model_C,paired_C,original_same_dates_C,landsat_positive,model_positive,opposite,model_lower
+original,10,1.0100249099999985,-1.3361992417753683,-2.1459539196828192,-2.1459539196828192,9,0,9,10
+1.0 K,0,,,,,0,0,0,0
+1.5 K,0,,,,,0,0,0,0
+2.0 K,0,,,,,0,0,0,0
+regional median,9,0.9467915399999924,-1.4243782532203682,-2.0924961302260563,-2.1505550438487333,8,0,8,9

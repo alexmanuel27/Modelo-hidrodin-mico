@@ -120,8 +120,8 @@ def conclusiones(res, AB, filas, canal_sf, S, salida):
          "C3 Marimelena mas vieja que la cuenca": lambda r, m: ed(r, "Marimelena") > ed(r, "cuenca"),
          "C4 Guasabacoa y Atares mas viejas que la cuenca": lambda r, m: min(ed(r, "Guasabacoa"), ed(r, "Atares")) > ed(r, "cuenca"),
          "C5 edad de la bahia < 30 d": lambda r, m: ed(r, "bahia") < 30,
-         "C6 edad de la bahia < 120 d (JICA ~4 meses)": lambda r, m: ed(r, "bahia") < 120,
-         "C7 canal: superficie mas vieja que el fondo (circulacion estuarina)": lambda r, m: canal_sf[m][0] > canal_sf[m][1] if m in canal_sf else np.nan}
+         "C6 edad de la bahia < 120 d": None,  # solo se marca el agua entrante, promedio de los dias 91-120
+         "C7 canal: superficie mas vieja que el fondo": lambda r, m: canal_sf[m][0] > canal_sf[m][1] if m in canal_sf else np.nan}
     for u in UMBRALES:
         C[f"P edad de la bahia > {u:g} d"] = (lambda uu: lambda r, m: ed(r, "bahia") > uu)(u)
     miembros = [(r, int(f["miembro"])) for r, f, a in zip(res, filas, AB) if a and r]
@@ -130,6 +130,9 @@ def conclusiones(res, AB, filas, canal_sf, S, salida):
     with open(salida / "conclusiones.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["conclusion", "frac_todos", "clase", "frac_en_equilibrio", "clase_eq", "n_todos", "n_eq"])
         for nom, fn in C.items():
+            if fn is None:
+                w.writerow([nom, "", "no evaluable", "", "no evaluable", "", ""])
+                continue
             fr = [np.nanmean([float(fn(r, m)) for r, m in grupo]) if grupo else np.nan for grupo in (miembros, eq)]
             w.writerow([nom, f"{fr[0]:.3f}", clase(fr[0]), f"{fr[1]:.3f}", clase(fr[1]), len(miembros), len(eq)])
         m = "edad_media_d_bahia"
@@ -175,11 +178,12 @@ def prueba():
         p = np.load(Path(tmp) / "salida" / "prob_edad_sup.npz")["p_mayor_30d"]; assert 0 < p[0] < 1
         pz = list(csv.DictReader(open(Path(tmp) / "salida" / "prob_zonas.csv")))
         assert pz[0]["zona"] == "canal" and float(pz[0]["P_mayor_30d"]) == 0.0 and float(pz[5]["P_mayor_30d"]) > 0.9 and float(pz[5]["P_mayor_7d"]) == 1.0, pz   # edad sintetica 20-27 d (canal), x1,5 en la bahia
-        from figuras_resultados import fig_conjunto, fig_sobol          # las figuras 5 y 6 del articulo, con el tamano comprobado
+        from figuras_resultados import fig_conjunto, fig_sobol          # las figuras 4 y 5 de V5
         fig_conjunto(Path(tmp) / "salida", Path(tmp) / "fig"); fig_sobol(Path(tmp) / "salida", Path(tmp) / "fig")
         cc = {r[0]: r for r in csv.reader(open(Path(tmp) / "salida" / "conclusiones.csv"))}
         assert cc["C2 Atares mas vieja que el canal"][2] == "robusta", cc
-        assert cc["C7 canal: superficie mas vieja que el fondo (circulacion estuarina)"][1] == "1.000", cc
+        assert cc["C6 edad de la bahia < 120 d"][1:3] == ["", "no evaluable"], cc
+        assert cc["C7 canal: superficie mas vieja que el fondo"][1] == "1.000", cc
         k1 = cc["C1 orden canal < cuenca < Guasabacoa < Atares"]
         assert cc["C5 edad de la bahia < 30 d"][2] == "rechazada" and 0 < int(k1[6]) < int(k1[5]), cc
     print("autoprueba Sobol/Jansen sobre el diseno real con huecos: ok")

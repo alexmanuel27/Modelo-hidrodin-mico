@@ -1,0 +1,7 @@
+X2 (docs/protocolo_glorys2002.md). GLORYS12V1 cmems_mod_glo_phy_my_0.083deg_P1D-m, 12 celdas de mar de 12; 122 dias (2002-09-01 a 2002-12-31); niveles 0.5, 1.5, 2.6, 3.8, 5.1, 6.4, 7.9, 9.6, 11.4, 13.5, 15.8, 18.5 m
+Metrica que decide: S_G = media 0-15 m (trapecios) de la media horizontal; f = (36 - S_G) / 4.12; f_2002 = (36 - S_G) / 2.98 (informativo)
+  [principal 10-20 dic] n 11 dias: S_G 35.912; superficie (0.5 m) 35.906; f +0.021 -> CONTORNO NO EXPLICA; f_2002 +0.030; superficie: f +0.023 (informativo)
+  [sensibilidad 1 sep-31 dic] n 122 dias: S_G 35.791; superficie (0.5 m) 35.785; f +0.051 -> CONTORNO NO EXPLICA; f_2002 +0.070; superficie: f +0.052 (informativo)
+Informativo: medias mensuales de superficie sep 35.65, oct 35.74, nov 35.81, dic 35.94
+  min / max diario en superficie sep-dic 35.60 / 36.04; JICA Caleta de San Lazaro 2001 superficie 36,00 (jun) y 36,10 (nov)
+LECTURA X2: CONTORNO NO EXPLICA

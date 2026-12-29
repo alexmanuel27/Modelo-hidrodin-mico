@@ -59,9 +59,9 @@ def fig_mecanismo():
         d, r = cargar(base)
         a.plot(d["dias"], d["serie_bahia"], color=c, lw=0.8, label=lab)
     a.plot([0, 250], [0, 250], color=NEGRO, ls=":", lw=0.7)
-    a.text(200, 172, "no renewal (1 d d$^{-1}$)", fontsize=6.5, ha="left", va="center")
+    a.text(200, 172, "elapsed time (upper limit)", fontsize=6.5, ha="left", va="center")
     a.set_xlim(0, 365); a.set_ylim(0, 250)
-    a.set_xlabel("Simulated days (from 1 Jan 2016)"); a.set_ylabel("Bay-mean water age (d)")
+    a.set_xlabel("Simulated days (from 1 Jan 2016)"); a.set_ylabel("Mean age of labelled water (d)")
     a.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.0, 0.9))
     x = np.arange(len(ZONAS)); w = 0.27
     for i, (base, lab, c) in enumerate(exp):
@@ -196,14 +196,18 @@ def _raster(M, campo):
 
 
 def fig_conjunto(dir=CONJUNTO, salida=SALIDA):
-    """Fig. 5: edad media por zona entre los miembros (mediana, P5-P95) y mapas de P(edad en superficie > 7 y 14 d)."""
+    """Fig. 4: edad media por zona entre los miembros (mediana, P5-P95) y mapas de P(edad en superficie > 7 y 14 d)."""
     estilo()
     filas = list(csv.DictReader(open(Path(dir) / "prob_zonas.csv"))); p = np.load(Path(dir) / "prob_edad_sup.npz")
     M = np.load(RAIZ / "datos" / "conjunto" / "posproceso_malla.npz"); e, n = M["s2_e"] / 1000, M["s2_n"] / 1000
     ext = [e[0] - 0.01, e[-1] + 0.01, n[0] - 0.01, n[-1] + 0.01]
     fig = plt.figure(figsize=(ANCHO2, 72 * MM), constrained_layout=True)
     a, b, c = (fig.add_subplot(g) for g in fig.add_gridspec(1, 3, width_ratios=[1.15, 1, 1]))
-    x = np.arange(len(zonas)); med = np.array([np.median(sin[z]) for z in zonas]); lo, hi = (np.array([np.percentile(sin[z], q) for z in zonas]) for q in (5, 95))   # 17-nov (V3 X6): sin calor, los MISMOS 64 miembros
+    # Fig. 4 y tabla 3 usan A+B. Los 64 pares se resumen por separado en la Fig. 6.
+    by_zone = {r["zona"]: r for r in filas}
+    ordered = [by_zone[z] for z in ZONAS + ["bahia"]]
+    x = np.arange(len(ordered))
+    lo, med, hi = (np.array([float(r[k]) for r in ordered]) for k in ("p5", "p50", "p95"))
     a.errorbar(x, med, yerr=[med - lo, hi - med], fmt="o", color=AZUL, ms=3, capsize=2, lw=0.8)
     for u, ls in ((7, "--"), (14, ":")):
         a.axhline(u, color=NEGRO, ls=ls, lw=0.6); a.text(-0.45, u + 0.25, f"{u} d", ha="left", va="bottom", fontsize=6)
@@ -221,7 +225,7 @@ def fig_conjunto(dir=CONJUNTO, salida=SALIDA):
 
 
 def fig_sobol(dir=CONJUNTO, salida=SALIDA):
-    """Fig. 6: indices de Sobol (Jansen) de la edad media: S1 y ST con IC 95 % para la bahia y ST por zona."""
+    """Fig. 5: indices de Sobol (Jansen) de la edad media: S1 y ST con IC 95 % para la bahia y ST por zona."""
     estilo()
     filas = list(csv.DictReader(open(Path(dir) / "sobol.csv"))); params = list(dict.fromkeys(r["parametro"] for r in filas))
     g = lambda m, p, k: float(next(r[k] for r in filas if r["metrica"] == m and r["parametro"] == p) or "nan")

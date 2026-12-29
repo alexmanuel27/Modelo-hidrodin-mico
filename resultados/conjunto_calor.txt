@@ -3,7 +3,7 @@ sin  : edad bahia mediana 7.36 (P5-P95 5.90-10.41); P(>7 d) 0.56; P(>14 d) 0.00;
 calor: edad bahia mediana 13.77 (P5-P95 9.15-17.74); P(>7 d) 1.00; P(>14 d) 0.44; |deriva|<=0,05: 0/16
 pareado: diferencia mediana (calor - sin) +5.47 d; calor > sin en 16/16 miembros
 fraccion de miembros en que el canal es la zona mas joven: sin 1.00, calor 1.00
-Spearman de la edad de la bahia con cada parametro (n = 16; |rho| >= 0,50 ~ p < 0,05):
+Spearman de la edad de la bahia con cada parametro (n = 16):
   carta    sin -0.19   calor -0.54
   alfa     sin +0.46   calor +0.22
   semilla  sin -0.02   calor +0.00
@@ -20,11 +20,12 @@ clases del protocolo (n = 16): conclusion | sin calor | con calor
   C3 Marimelena mas vieja que la cuenca: 0.69 (11/16) fragil | 1.00 (16/16) robusta   <-- CAMBIA
   C4 Guasabacoa y Atares mas viejas que la cuenca: 1.00 (16/16) robusta | 0.94 (15/16) robusta
   C5 edad de la bahia < 30 d: 1.00 (16/16) robusta | 1.00 (16/16) robusta
-  C6 edad de la bahia < 120 d: 1.00 (16/16) robusta | 1.00 (16/16) robusta
+  C6 edad de la bahia < 120 d: no evaluable en corridas de 120 d con marcado desde el inicio
   C7 canal: superficie mas vieja que el fondo: 1.00 (16/16) robusta | 1.00 (16/16) robusta
   P edad de la bahia > 7 d: 0.56 (9/16) fragil | 1.00 (16/16) robusta   <-- CAMBIA
   P edad de la bahia > 14 d: 0.00 (0/16) rechazada | 0.44 (7/16) fragil   <-- CAMBIA
   P edad de la bahia > 30 d: 0.00 (0/16) rechazada | 0.00 (0/16) rechazada
+C8: no se estima el indice total de Sobol con calor (solo bloque A). El orden por |rho| se informa por separado.
 [descriptivo] rho entre parametros en estos miembros con |rho| >= 0,5: carta-vfac +0.87, alfa-vrot -0.75, mfac-qfac +0.93
 [descriptivo] sin: rho parcial de la edad con qfac dado mfac -0.62; con mfac dado qfac -0.04
 [descriptivo] calor: rho parcial de la edad con qfac dado mfac -0.39; con mfac dado qfac -0.07

@@ -21,15 +21,27 @@ def lectura(c): return "explica" if c >= EXPLICA else "parcial" if c >= PARCIAL 
 
 
 def celdas():
-    E = list(csv.DictReader(open(RAIZ / "datos" / "observaciones" / "jica2004_estaciones_utm.csv")))
+    path = RAIZ / "datos" / "observaciones" / "jica2004_estaciones_utm.csv"
+    if not path.exists():
+        # Indices de la rejilla del modelo incluidos con los datos derivados de V5.
+        with (RAIZ / "datos/conjunto/celdas_s11.csv").open(newline="") as stream:
+            return [(int(r["row"]), int(r["column"])) for r in csv.DictReader(stream)]
+    with path.open(newline="") as stream:
+        E = list(csv.DictReader(stream))
     M = np.load(RAIZ / "datos" / "conjunto" / "posproceso_malla.npz"); ge, gn = M["s2_e"], M["s2_n"]
     return [(np.abs(gn - float(r["N_utm17n"])).argmin(), np.abs(ge - float(r["E_utm17n"])).argmin()) for r in E]
 
 
 def s11_dir(d, cel):
     """S11 de un directorio con resumen.npz (misma regla que sal_704); NaN si falta una fase."""
-    z = np.load(Path(d) / "resumen.npz"); S = S_MAR * (1 - z["s2_dulce"]); q = z["Q"][np.abs(z["dias"][None, :] - z["s2_dias"][:, None]).argmin(1)]
-    s = np.nanmean(np.stack([S[:, i, k] for i, k in cel], 1), 1)
+    with np.load(Path(d) / "resumen.npz") as z:
+        if "s11_fresh" in z.files:  # V5 release stores only the 11 station cells
+            fresh = z["s11_fresh"]
+        else:
+            row, col = np.asarray(cel).T
+            fresh = z["s2_dulce"][:, row, col]
+        q = z["Q"][np.abs(z["dias"][None, :] - z["s2_dias"][:, None]).argmin(1)]
+    s = np.nanmean(S_MAR * (1 - np.ascontiguousarray(fresh)), axis=1)
     ph = [float(np.nanmean(s[m])) if m.sum() >= N_MIN_MAPAS else np.nan for m in (q > 0, q <= 0)]
     return float(np.mean(ph))
 

@@ -13,7 +13,9 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "scripts"))
 
-CASOS = [(1, RAIZ / "runs" / "dos2002" / "m0002")] + [(k, RAIZ / "runs" / "inversa2002" / f"m000{i}") for i, k in enumerate((2, 4, 8))]
+# Usar una sola familia de resultados, nunca mezclar corridas locales y archivadas.
+BASE = RAIZ / "runs" if (RAIZ / "runs" / "dos2002" / "m0002" / "vsource.th").is_file() else RAIZ / "resultados"
+CASOS = [(1, BASE / "dos2002" / "m0002")] + [(k, BASE / "inversa2002" / f"m000{i}") for i, k in enumerate((2, 4, 8))]
 P5_704, P95_704, Q_2016 = 5.43, 10.74, 2.141          # P5-P95 de la edad de la bahia de los 704 (resultados/jica_caudales_extra.txt); caudal de la tabla 4.8 (miembro central 2016)
 DERIVA_EQ = 0.05                                     # d/d, el criterio de equilibrio de los 704
 ORDEN = ["NO ALCANZA", "MEZCLA", "APORTES Y MEZCLA", "APORTES"]
@@ -53,6 +55,12 @@ def main():
     P = list(csv.DictReader(open(RAIZ / "resultados" / "jica_sal_superficie_704.csv")))
     med = float(np.nanmedian([(float(f["S_creciente_nodo"]) + float(f["S_bajamar_nodo"])) / 2 for f in P]))
     hay = [(k, r) for k, r in CASOS if (r / "vsource.th").exists()]
+    if BASE == RAIZ / "resultados":
+        for _, case in CASOS:
+            for name in ("vsource.th", "resumen.json", "jica_2002_dic.npz", "jica_2002_dic_s.npz",
+                         "jica_2002_oct.npz", "jica_2002_oct_s.npz"):
+                if not (case / name).is_file():
+                    raise FileNotFoundError(case / name)
     Q = {k: q_medio(r) for k, r in hay}
     L += ["Prueba inversa 2002 (docs/protocolo_inversa2002.md). Caudal medio de agua dulce por caso (suma de vsource.th):"]
     L += [f"  QFAC {k}: {Q[k]:.2f} m3/s ({r.relative_to(RAIZ)})" for k, r in hay]

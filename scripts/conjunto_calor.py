@@ -48,7 +48,7 @@ if __name__ == "__main__":
     out.append(f"pareado: diferencia mediana (calor - sin) {np.median(d):+.2f} d; calor > sin en {np.sum(d > 0)}/{len(ok)} miembros")
     young = {c: np.mean([np.argmin([R[c][i][f"edad_media_d_{z}"] for z in ZONAS]) == 0 for i in ok]) for c in R}
     out.append(f"fraccion de miembros en que el canal es la zona mas joven: sin {young['sin']:.2f}, calor {young['calor']:.2f}")
-    out.append("Spearman de la edad de la bahia con cada parametro (n = %d; |rho| >= 0,50 ~ p < 0,05):" % len(ok))
+    out.append("Spearman de la edad de la bahia con cada parametro (n = %d):" % len(ok))
     rho = {}
     for p in PARAMS:
         rho[p] = {c: spearman(X[p][ok], age[c]) for c in R}; out.append(f"  {p:8s} sin {rho[p]['sin']:+.2f}   calor {rho[p]['calor']:+.2f}")
@@ -70,13 +70,17 @@ if __name__ == "__main__":
          "C2 Atares mas vieja que el canal": lambda c, i: e(c, i, "Atares") > e(c, i, "canal"),
          "C3 Marimelena mas vieja que la cuenca": lambda c, i: e(c, i, "Marimelena") > e(c, i, "cuenca"),
          "C4 Guasabacoa y Atares mas viejas que la cuenca": lambda c, i: min(e(c, i, "Guasabacoa"), e(c, i, "Atares")) > e(c, i, "cuenca"),
-         "C5 edad de la bahia < 30 d": lambda c, i: e(c, i, "bahia") < 30, "C6 edad de la bahia < 120 d": lambda c, i: e(c, i, "bahia") < 120,
+         "C5 edad de la bahia < 30 d": lambda c, i: e(c, i, "bahia") < 30, "C6 edad de la bahia < 120 d": None,
          "C7 canal: superficie mas vieja que el fondo": sf, "P edad de la bahia > 7 d": lambda c, i: e(c, i, "bahia") > 7,
          "P edad de la bahia > 14 d": lambda c, i: e(c, i, "bahia") > 14, "P edad de la bahia > 30 d": lambda c, i: e(c, i, "bahia") > 30}
     cl = lambda x: "robusta" if x >= 0.9 else "rechazada" if x <= 0.1 else "fragil"
     out.append("clases del protocolo (n = %d): conclusion | sin calor | con calor" % len(ok))
     for nom, fn in C.items():
+        if fn is None:
+            out.append(f"  {nom}: no evaluable en corridas de 120 d con marcado desde el inicio")
+            continue
         a, b = (np.mean([float(fn(c, i)) for i in ok]) for c in ("sin", "calor")); out.append(f"  {nom}: {a:.2f} ({round(a * len(ok))}/{len(ok)}) {cl(a)} | {b:.2f} ({round(b * len(ok))}/{len(ok)}) {cl(b)}" + ("   <-- CAMBIA" if cl(a) != cl(b) else ""))
+    out.append("C8: no se estima el indice total de Sobol con calor (solo bloque A). El orden por |rho| se informa por separado.")
     # [descriptivo, no pre-registrado] correlaciones entre parametros en estos 16 y correlacion parcial de rangos con qfac y mfac
     rr = lambda a: rangos(np.asarray(a)[ok])
     out.append("[descriptivo] rho entre parametros en estos miembros con |rho| >= 0,5: " + ", ".join(f"{a}-{b} {spearman(X[a][ok], X[b][ok]):+.2f}" for i, a in enumerate(PARAMS) for b in PARAMS[i + 1:] if abs(spearman(X[a][ok], X[b][ok])) >= 0.5))

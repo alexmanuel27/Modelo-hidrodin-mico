@@ -1,0 +1,4 @@
+first_day,last_day,pairs,baseline_P95_minus_P5_d,median_paired_change_d,increases,thermal_C1,thermal_C4,control_C2,thermal_C2,control_over_14,thermal_over_14
+31,60,64,4.344889314042197,3.792422295941246,58,62,62,64,64,0,7
+61,90,64,4.720519803497524,6.977627298567031,64,54,54,64,64,0,40
+91,120,64,5.252404592302108,5.403531687789492,64,58,58,64,64,0,27

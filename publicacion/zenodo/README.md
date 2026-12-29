@@ -1,6 +1,6 @@
 # Havana Bay SCHISM ensemble: per-member summaries
 
-Per-member summaries of the two ensembles behind *"What a public-data ensemble cannot see: water renewal in Havana Bay, Cuba"* (Rivera-Rivera et al., in review): the 704-member Sobol ensemble of nine inputs (salinity-only density) and the 64 members rerun with the air–sea heat flux and OISST. Code, configuration, design and every analysis script: https://github.com/alexmanuel27/Modelo-hidrodin-mico. The full model outputs are not deposited (several TB); every member can be regenerated from the design and the code.
+Per-member summaries of the two ensembles behind *"Water renewal in Havana Bay beyond ensemble spread"* (Rivera-Rivera et al., in review): the 704-member Sobol ensemble of nine inputs (salinity-only density) and the 64 members rerun with the air–sea heat flux and OISST. Code, configuration, design and every analysis script: https://github.com/alexmanuel27/Modelo-hidrodin-mico. The full model outputs are not deposited (several TB); every member can be regenerated from the design and the code.
 
 ## Files
 

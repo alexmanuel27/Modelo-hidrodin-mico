@@ -19,19 +19,5 @@ for Y in 2017 2018 2019 2020 2021 2022 2023 2024 2025; do
   fi
   echo "$Y ok ($(wc -l < "$F" | tr -d ' ') lineas)"
 done
-python3 - "$D" <<'P'
-import sys, csv, collections, glob
-d = sys.argv[1]; v = collections.defaultdict(list)
-for fn in sorted(glob.glob(f"{d}/oisst_caja_20[12][0-9].csv")):
-    if any(str(y) in fn for y in (2016,)): continue
-    with open(fn) as f:
-        r = csv.reader(f); next(r); next(r)
-        dia = {}
-        for t, z, la, lo, s in r:
-            if s not in ("", "NaN"): dia.setdefault(t[:10], []).append(float(s))
-        for k, x in dia.items(): v[k] = x          # los dias de empalme entre anos se repiten con el mismo valor
-with open(f"{d}/oisst_habana_2017_2025.csv", "w") as f:
-    f.write("fecha,sst_C,celdas\n")
-    for k in sorted(v): f.write(f"{k},{sum(v[k]) / len(v[k]):.3f},{len(v[k])}\n")
-print(len(v), "dias", min(v), max(v))
-P
+# Reconstruye las medias diarias y documenta los huecos antes de generar TEM_1.th.
+python3 scripts/oisst_anios.py

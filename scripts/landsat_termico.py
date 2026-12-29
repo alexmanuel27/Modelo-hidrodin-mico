@@ -139,7 +139,14 @@ def interior():
 
 def _modelo():
     try:
-        f = list(csv.DictReader(open(RAIZ / "runs" / "termico" / "m0000" / "termico_diario.csv"))); ss = {r["fecha"]: float(r["sst_C"]) for r in csv.DictReader(open(RAIZ / "datos" / "forzamiento" / "sst" / "oisst_habana.csv"))}
+        name = Path("termico/m0000/termico_diario.csv")
+        daily = RAIZ / "runs" / name
+        if not daily.is_file():
+            daily = RAIZ / "resultados" / name
+        with daily.open(newline="") as stream:
+            f = list(csv.DictReader(stream))
+        with (RAIZ / "datos/forzamiento/sst/oisst_habana.csv").open(newline="") as stream:
+            ss = {r["fecha"]: float(r["sst_C"]) for r in csv.DictReader(stream)}
         d = np.array([float(r["T_bahia_sup"]) - ss[str(np.datetime64("2016-01-01") + i)] for i, r in enumerate(f)]); m = np.array([int(str(np.datetime64("2016-01-01") + i)[5:7]) for i in range(len(f))])
         return {"fria": float(d[np.isin(m, FRIA)].mean()), "calida": float(d[np.isin(m, CALIDA)].mean())}
     except (OSError, KeyError): return None

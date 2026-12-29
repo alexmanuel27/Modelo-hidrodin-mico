@@ -63,7 +63,7 @@ def main():
     b = ax[0, 1]; b.axvspan(lo_b, hi_b, color=COBS, alpha=0.18, lw=0)
     for (grp, etq, e, _), yp in zip(R, ypos): b.plot(e["b"]["b_n"]["media"], yp, "o", color=C16 if grp.startswith("2016") else C02, ms=4.5)
     b.axvline(lo_b / 2, color=COBS, lw=0.6, ls=":"); b.text(lo_b / 2 + 0.05, ypos[-1] - 1.0, "dotted: contradicts below", ha="left", va="center", fontsize=5.5, color=COBS)
-    b.set_yticks(ypos); b.set_yticklabels([]); b.set_ylim(a.get_ylim()); b.set_xlim(0, 6); b.set_xlabel("Bottom - surface salinity, channel"); b.set_title("(b) Stratification", loc="left", fontsize=8)
+    b.set_yticks(ypos); b.set_yticklabels([]); b.set_ylim(a.get_ylim()); b.set_xlim(0, 6); b.set_xlabel("Bottom - surface salinity, station network"); b.set_title("(b) Stratification", loc="left", fontsize=8)
     b.text((lo_b + hi_b) / 2, yens, f"observed\n{lo_b:.1f}-{hi_b:.1f}", ha="center", va="center", fontsize=6, color=COBS)
     c = ax[1, 0]; xs = np.arange(3); c.bar(xs, [OBS_C["sup"], OBS_C["m5"], OBS_C["m10"]], width=0.62, color=CENS, label="observed", zorder=1)
     for (grp, etq, e, cu), k in zip(R, range(len(R))): c.plot(xs + (k - 3) * 0.07, cu, "o", color=C16 if grp.startswith("2016") else C02, ms=3.5, zorder=3)

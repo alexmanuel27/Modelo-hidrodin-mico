@@ -5,9 +5,9 @@ base [oct informativo]: dS 1.20, dS_300m 1.11, S11 34.30, cierre 0.423, superfic
 N1 [dic principal]: dS 0.98, dS_300m 0.90, S11 34.34, cierre 0.249, superficie no explica, S_Atares 33.73, S_Guasabacoa 33.51, Guas_menos_Atares -0.22, patron no reproducido, v_sup 6.7, v_5m 3.3, v_10m 4.9, lectura NO ES LA CAUSA PRINCIPAL, Atares_menos_canal_d 4.12, C1 0, C4 1, deriva_d_d 0.310, coste_h_nucleo 102
 N1 [dic sensibilidad]: dS 1.01, dS_300m 0.92, S11 34.10, cierre 0.307, superficie parcial, S_Atares 33.35, S_Guasabacoa 33.23, Guas_menos_Atares -0.12, patron no reproducido, v_sup 7.5, v_5m 3.8, v_10m 5.7, lectura NO ES LA CAUSA PRINCIPAL
 N1 [oct informativo]: dS 1.20, dS_300m 1.13, S11 34.37, cierre 0.396, superficie parcial, S_Atares 33.40, S_Guasabacoa 33.31, Guas_menos_Atares -0.09, patron no reproducido, v_sup 10.8, v_5m 3.6, v_10m 6.1
-N2 [dic principal]: pendiente
-N2 [dic sensibilidad]: pendiente
-N2 [oct informativo]: pendiente
+N2 [dic principal]: dS 0.97, dS_300m 0.86, S11 34.22, cierre 0.279, superficie parcial, S_Atares 33.68, S_Guasabacoa 33.34, Guas_menos_Atares -0.33, patron no reproducido, v_sup 7.9, v_5m 3.4, v_10m 6.5, lectura NO ES LA CAUSA PRINCIPAL, Atares_menos_canal_d 3.22, C1 0, C4 0, deriva_d_d 0.283, coste_h_nucleo 183
+N2 [dic sensibilidad]: dS 0.99, dS_300m 0.88, S11 34.00, cierre 0.332, superficie parcial, S_Atares 33.37, S_Guasabacoa 33.10, Guas_menos_Atares -0.27, patron no reproducido, v_sup 8.7, v_5m 4.0, v_10m 6.9, lectura NO ES LA CAUSA PRINCIPAL
+N2 [oct informativo]: dS 1.13, dS_300m 1.05, S11 34.33, cierre 0.413, superficie parcial, S_Atares 33.64, S_Guasabacoa 33.39, Guas_menos_Atares -0.24, patron no reproducido, v_sup 11.3, v_5m 4.2, v_10m 8.9
 N3 [dic principal]: dS 0.66, dS_300m 0.59, S11 34.53, cierre 0.204, superficie no explica, S_Atares 33.85, S_Guasabacoa 33.95, Guas_menos_Atares 0.10, patron no reproducido, v_sup 6.2, v_5m 2.8, v_10m 4.8, lectura NO ES LA CAUSA PRINCIPAL, Atares_menos_canal_d 3.32, C1 0, C4 0, deriva_d_d 0.500, coste_h_nucleo 88
 N3 [dic sensibilidad]: dS 0.70, dS_300m 0.62, S11 34.28, cierre 0.265, superficie parcial, S_Atares 33.58, S_Guasabacoa 33.65, Guas_menos_Atares 0.07, patron no reproducido, v_sup 6.6, v_5m 3.3, v_10m 5.1, lectura NO ES LA CAUSA PRINCIPAL
 N3 [oct informativo]: dS 0.73, dS_300m 0.65, S11 34.78, cierre 0.233, superficie no explica, S_Atares 34.03, S_Guasabacoa 34.24, Guas_menos_Atares 0.21, patron no reproducido, v_sup 9.4, v_5m 3.5, v_10m 6.7
@@ -17,5 +17,6 @@ N4 [oct informativo]: dS 1.17, dS_300m 1.03, S11 34.41, cierre 0.382, superficie
 N5 [dic principal]: pendiente
 N5 [dic sensibilidad]: pendiente
 N5 [oct informativo]: pendiente
+N5: no se corre (ni N1 ni N2 suben dS >= 0,5)
 frontera, miembro 23: vmax 5.95/6.04 -> 0.70/0.71 m/s (baja: valida); aumento por calor 6.01 -> 8.35 d, cambio +2.34 d -> LA FRONTERA AFECTA; coste 99 h-nucleo
 frontera, miembro 46: vmax 5.96/6.04 -> 0.49/0.50 m/s (baja: valida); aumento por calor 5.38 -> 5.77 d, cambio +0.39 d -> no afecta; coste 101 h-nucleo

@@ -18,10 +18,16 @@ def lectura(d):
     return [f"desplazamiento medio {v.mean():.2f} d, sd {v.std(ddof=1):.2f}, minimo {v.min():.2f} ({min(d, key=d.get)}), maximo {v.max():.2f} ({max(d, key=d.get)}), rango {rg:.2f} d; {len(v)} anos"], ver
 
 
-def main():
-    e = lambda p: (lambda r: None if r.get("nan", 0) else r["edad_media_d_bahia"])(json.loads((RAIZ / "runs" / p / "resumen.json").read_text()))
+def pares_anuales():
+    """Año -> (térmico, control) para el caso central de enero a abril."""
     pares = {2016: ("robustez/m0005", "robustez/m0000")}
     for a in range(2017, 2026): pares[a] = (f"anios/m{2 * (a - 2017):04d}", f"anios/m{2 * (a - 2017) + 1:04d}")
+    return pares
+
+
+def main():
+    e = lambda p: (lambda r: None if r.get("nan", 0) else r["edad_media_d_bahia"])(json.loads((RAIZ / "runs" / p / "resumen.json").read_text()))
+    pares = pares_anuales()
     o, d = ["ano: edad con calor, sin calor, desplazamiento (d)"], {}
     for a, (h, s) in pares.items():
         try: eh, es = e(h), e(s)

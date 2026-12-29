@@ -3,8 +3,8 @@
 Uso: python posproceso.py <carpeta del miembro> [datos/conjunto/posproceso_malla.npz]
      python posproceso.py --prueba      (autoprueba con campos sinteticos de solucion conocida)
 Escribe <miembro>/resumen.json (escalares) y <miembro>/resumen.npz (series, mapas, rejilla Sentinel-2).
-AGE_1 de SCHISM ya es la EDAD en dias (schism_step.F90: alfa/C/86400): tiempo desde que el agua salio del mar
-(fuera de la bahia la edad se mantiene en 0; dentro empieza en 0 el dia 0).
+AGE_1 de SCHISM ya es la EDAD en dias (schism_step.F90: alfa/C/86400): edad local del agua marcada al entrar del mar o de los rios.
+El agua inicial del interior no esta marcada (C = alfa = 0). El promedio espacial pondera por volumen, no por C.
 Salidas (plan, sec. 18): (a) edad por zona + mapas de superficie y fondo; (b) fraccion de volumen con
 edad > 30 d; (d) caudal neto y bruto por la seccion del canal; (f) edad en superficie a las 16:00 UTC en la
 rejilla S2; con rios (salinity_*.nc), tambien la fraccion de agua dulce 1 - S/36 en superficie

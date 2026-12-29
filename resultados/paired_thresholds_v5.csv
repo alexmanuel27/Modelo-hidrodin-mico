@@ -1,0 +1,5 @@
+reference,age_d,control_above,thermal_above
+week,7,42,63
+fortnight,14,0,27
+control_P95,10.705950350901968,4,52
+control_max,12.09307913999864,0,40

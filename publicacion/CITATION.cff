@@ -1,11 +1,33 @@
 cff-version: 1.2.0
-message: "If you use these data or code, please cite them as below."
-title: "Havana Bay ensemble model: public data, configuration and results"
+message: Cite this review version when using its code or derived data. See DATA_SOURCES.md for the original sources and
+  LICENSE-DATA.md for third-party terms.
+title: Havana Bay ensemble model, simulations and data for manuscript V5
 authors:
-  - family-names: Rivera
-    given-names: Alex Manuel
-    affiliation: "Université libre de Bruxelles"
-license: MIT
-version: "0.1.0"
-date-released: "2026-10-21"
-keywords: [Havana Bay, SCHISM, water age, ensemble, Sobol, historical nautical charts, public data]
+- family-names: Rivera-Rivera
+  given-names: Alex M.
+  affiliation: Université Libre de Bruxelles; CUJAE; University of Havana
+- family-names: Martinez-Ortiz
+  given-names: Daniela
+  affiliation: University of Havana; Université Libre de Bruxelles
+- family-names: Altshuler
+  given-names: Ernesto
+  affiliation: University of Havana
+- family-names: Campo
+  given-names: Alexandre
+  affiliation: Université libre de Bruxelles
+- family-names: Nicolis
+  given-names: Stamatios C.
+  affiliation: Université libre de Bruxelles
+type: dataset
+version: 5.0.0-rc.6
+license:
+- MIT
+- CC-BY-4.0
+keywords:
+- Havana Bay
+- SCHISM
+- water age
+- ensemble modelling
+- Sobol sensitivity
+- historical nautical charts
+- public data

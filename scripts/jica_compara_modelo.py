@@ -19,7 +19,14 @@ S_MAR, R_SENS, N_MIN_MAPAS, N_MIN_FASE = 36.0, 300.0, 3, 8
 
 def observado():
     """Valores de la tabla 4.19 (CSV transcrito): {(mes, fase, nivel): (media, sd)}."""
-    f = list(csv.DictReader(open(RAIZ / "datos" / "observaciones" / "jica2004_vol5.csv"))); o = {}
+    source = RAIZ / "datos" / "observaciones" / "jica2004_vol5.csv"
+    if source.is_file():
+        with source.open(newline="") as stream:
+            f = list(csv.DictReader(stream))
+    else:
+        # La distribucion publica incluye el script de transcripcion, sin PDF ni CSV.
+        from obs_jica_transcribir import filas as f
+    o = {}
     for r in f:
         if r["tabla"] == "4.19" and r["variable"] in ("salinidad_media", "salinidad_sd"):
             k = (r["mes"], r["fase"], r["nivel_m"]); m, s = o.get(k, (None, None))

@@ -1,0 +1,3 @@
+subset,n,increases,median_change_d,control_p95_minus_p5_d,control_C2,thermal_C2,atares_to_marimelena,control_over_14,thermal_over_14
+all,64,64,5.40255876355867,5.2518534570267805,64,64,13,0,27
+both_at_most_3_m_s,54,54,5.670333223584886,5.238853720574057,54,54,9,0,25
